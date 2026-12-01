@@ -956,3 +956,20 @@
 - Marvisak/VIctory | score=3360 | https://github.com/Marvisak/VIctory
 - Warnings:
 - warning: none
+
+## 2026-12-01T18:10:19Z
+
+- Candidate count after merge: 310
+- Detailed repo count: 309
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-01T181019Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-01T181019Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- trustno1-coder/VIctory-NVIDIA | score=10815 | https://github.com/trustno1-coder/VIctory-NVIDIA
+- morluto/rea | score=6043 | https://github.com/morluto/rea
+- elementalsouls/Claude-BugHunter | score=5812 | https://github.com/elementalsouls/Claude-BugHunter
+- Warnings:
+- warning: none

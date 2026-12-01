@@ -1,10 +1,10 @@
 # STATE
 
-- Last run: 2026-11-28T09:30:38Z
+- Last run: 2026-12-01T18:10:19Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-11-28T093038Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-11-28T093038Z.json
+- Latest archived report path: reports/2026-12-01T181019Z-github-trends.md
+- Latest snapshot path: data/snapshots/2026-12-01T181019Z.json
 - Candidate count after merge: 310
 - Detailed repo count: 309
 - LLM provider: deepseek
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - elementalsouls/Claude-BugHunter (https://github.com/elementalsouls/Claude-BugHunter) score=5376
-  - morluto/rea (https://github.com/morluto/rea) score=5209
-  - Marvisak/VIctory (https://github.com/Marvisak/VIctory) score=3360
+  - trustno1-coder/VIctory-NVIDIA (https://github.com/trustno1-coder/VIctory-NVIDIA) score=10815
+  - morluto/rea (https://github.com/morluto/rea) score=6043
+  - elementalsouls/Claude-BugHunter (https://github.com/elementalsouls/Claude-BugHunter) score=5812
 - Warnings:
   - none
 - Next run notes:
