@@ -1,53 +1,7 @@
 {
-  "run_at": "2026-12-01T18:10:19Z",
+  "run_at": "2026-12-04T13:37:27Z",
   "baseline": false,
   "repos": [
-    {
-      "full_name": "trustno1-coder/VIctory-NVIDIA",
-      "html_url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "description": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.",
-      "homepage": "",
-      "language": "Rust",
-      "topics": [
-        "compatibility-layer",
-        "directx-12",
-        "dlss",
-        "frame-generation",
-        "nvidia",
-        "rust"
-      ],
-      "stars": 11412,
-      "forks": 3349,
-      "subscribers": 223,
-      "open_issues": 2198,
-      "created_at": "2026-11-25T23:35:29Z",
-      "updated_at": "2026-12-01T18:05:13Z",
-      "pushed_at": "2026-12-01T16:33:09Z",
-      "archived": false,
-      "disabled": false,
-      "fork": false,
-      "license": "GPL-3.0",
-      "sources": [
-        "search:created:>2026-11-01 stars:>50"
-      ],
-      "readme_summary": "# VIctory on NVIDIA > **Reporting a problem?** Please attach **both** logs from the run that went > wrong. Without them we can only guess. Paste `%LOCALAPPDATA%` into the address > bar of File Explorer for the default paths below. With `VICTORY_HOME` set, > look for `logs` there. `victory.exe config` shows the active `data_dir` for crash logs. > > 1. **The play log**, in `%LOCALAPPDATA%\\victory\\logs\\`: the newest > `victory-nvidia-play-<date>-<time>-<number>.log` (from `victory.exe`) or > `victory-nvidia-<date>-<time>.log` (from the script launcher). The window > shows its path at the start, on the line `Log: ...`. > 2. **The crash log**: `%LOCALAPPDATA%\\VIctory\\data\\7952987A\\crashes.log`,…",
-      "readme_length": 12000,
-      "delta_stars": 6727,
-      "delta_subscribers": 137,
-      "delta_forks": 1684,
-      "score_parts": {
-        "delta_stars": 6727,
-        "delta_subscribers_weighted": 685,
-        "delta_forks_weighted": 3368,
-        "recent_push_bonus": 20,
-        "readme_bonus": 15,
-        "topic_bonus": 0,
-        "awesome_penalty": 0,
-        "stale_penalty": 0,
-        "baseline_star_hint": 0
-      },
-      "trend_score": 10815
-    },
     {
       "full_name": "morluto/rea",
       "html_url": "https://github.com/morluto/rea",
@@ -76,30 +30,30 @@
         "touhou",
         "typescript"
       ],
-      "stars": 485850,
-      "forks": 117720,
-      "subscribers": 1817,
-      "open_issues": 1115,
+      "stars": 489149,
+      "forks": 118236,
+      "subscribers": 1822,
+      "open_issues": 1194,
       "created_at": "2026-04-14T00:51:32Z",
-      "updated_at": "2026-12-01T18:10:54Z",
-      "pushed_at": "2026-12-01T18:10:44Z",
+      "updated_at": "2026-12-04T13:38:05Z",
+      "pushed_at": "2026-12-04T13:37:00Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "search:pushed:>2026-11-17 stars:>200",
-        "search:topic:mcp stars:>50 pushed:>2026-11-01"
+        "search:pushed:>2026-11-20 stars:>200",
+        "search:topic:mcp stars:>50 pushed:>2026-11-04"
       ],
       "readme_summary": "<div align=\"center\"> **English** · [简体中文](docs/readme/README_zh.md) · [繁體中文](docs/readme/README_zh-TW.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Türkçe](docs/readme/README_tr.md) · [Русский](docs/readme/README_ru.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Українська](docs/readme/README_uk.md) · [Polski](docs/readme/README_pl.md) · [Português (Brasil)](docs/readme/README_pt-BR.md) · [العربية](docs/readme/README_ar.md) · [فارسی](docs/readme/README_fa.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [Italia…",
       "readme_length": 12000,
-      "delta_stars": 4322,
-      "delta_subscribers": 17,
-      "delta_forks": 798,
+      "delta_stars": 3299,
+      "delta_subscribers": 5,
+      "delta_forks": 516,
       "score_parts": {
-        "delta_stars": 4322,
-        "delta_subscribers_weighted": 85,
-        "delta_forks_weighted": 1596,
+        "delta_stars": 3299,
+        "delta_subscribers_weighted": 25,
+        "delta_forks_weighted": 1032,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 5,
@@ -107,7 +61,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 6043
+      "trend_score": 4396
     },
     {
       "full_name": "elementalsouls/Claude-BugHunter",
@@ -133,29 +87,29 @@
         "security-tools",
         "web-security"
       ],
-      "stars": 31366,
-      "forks": 3180,
-      "subscribers": 108,
-      "open_issues": 40,
+      "stars": 35063,
+      "forks": 3464,
+      "subscribers": 125,
+      "open_issues": 7,
       "created_at": "2026-05-05T11:22:32Z",
-      "updated_at": "2026-12-01T18:09:52Z",
-      "pushed_at": "2026-12-01T04:35:35Z",
+      "updated_at": "2026-12-04T13:37:18Z",
+      "pushed_at": "2026-12-04T11:26:10Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "trending:daily"
+        "trending:weekly"
       ],
-      "readme_summary": "![claude-bughunter banner](assets/banner-v2.svg) # claude-bughunter > A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (608 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com). Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research. <p align=\"c…",
+      "readme_summary": "![claude-bughunter banner](assets/banner-v2.svg) # claude-bughunter > A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (633 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com). Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research. <p align=\"c…",
       "readme_length": 12000,
-      "delta_stars": 4815,
-      "delta_subscribers": 10,
-      "delta_forks": 456,
+      "delta_stars": 3697,
+      "delta_subscribers": 17,
+      "delta_forks": 284,
       "score_parts": {
-        "delta_stars": 4815,
-        "delta_subscribers_weighted": 50,
-        "delta_forks_weighted": 912,
+        "delta_stars": 3697,
+        "delta_subscribers_weighted": 85,
+        "delta_forks_weighted": 568,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -163,7 +117,67 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 5812
+      "trend_score": 4385
+    },
+    {
+      "full_name": "firecrawl/firecrawl",
+      "html_url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "homepage": "https://firecrawl.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "stars": 216690,
+      "forks": 11608,
+      "subscribers": 532,
+      "open_issues": 875,
+      "created_at": "2024-04-15T21:02:29Z",
+      "updated_at": "2026-12-04T13:37:09Z",
+      "pushed_at": "2026-12-04T11:28:07Z",
+      "archived": false,
+      "disabled": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "sources": [
+        "search:pushed:>2026-11-20 stars:>200",
+        "search:topic:llm stars:>50 pushed:>2026-11-04"
+      ],
+      "readme_summary": "<h3 align=\"center\"> <a name=\"readme-top\"></a> <img src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\" height=\"200\" > </h3> <div align=\"center\"> <a href=\"https://github.com/firecrawl/firecrawl/blob/main/LICENSE\"> <img src=\"https://img.shields.io/github/license/firecrawl/firecrawl\" alt=\"License\"> </a> <a href=\"https://pepy.tech/project/firecrawl-py\"> <img src=\"https://static.pepy.tech/badge/firecrawl-py\" alt=\"Downloads\"> </a> <a href=\"https://GitHub.com/firecrawl/firecrawl/graphs/contributors\"> <img src=\"https://img.shields.io/github/contributors/firecrawl/firecrawl.svg\" alt=\"GitHub Contributors\"> </a> <a href=\"https://firecrawl.dev\"> <img src=\"https://img…",
+      "readme_length": 12000,
+      "delta_stars": 2370,
+      "delta_subscribers": 6,
+      "delta_forks": 200,
+      "score_parts": {
+        "delta_stars": 2370,
+        "delta_subscribers_weighted": 30,
+        "delta_forks_weighted": 400,
+        "recent_push_bonus": 20,
+        "readme_bonus": 15,
+        "topic_bonus": 5,
+        "awesome_penalty": 0,
+        "stale_penalty": 0,
+        "baseline_star_hint": 0
+      },
+      "trend_score": 2840
     }
   ]
 }

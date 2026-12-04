@@ -1,12 +1,12 @@
 # STATE
 
-- Last run: 2026-12-01T18:10:19Z
+- Last run: 2026-12-04T13:37:27Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-12-01T181019Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-12-01T181019Z.json
-- Candidate count after merge: 310
-- Detailed repo count: 309
+- Latest archived report path: reports/2026-12-04T133727Z-github-trends.md
+- Latest snapshot path: data/snapshots/2026-12-04T133727Z.json
+- Candidate count after merge: 303
+- Detailed repo count: 301
 - LLM provider: deepseek
 - Current limitations:
   - Trending HTML parsing may fail if GitHub changes page markup.
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - trustno1-coder/VIctory-NVIDIA (https://github.com/trustno1-coder/VIctory-NVIDIA) score=10815
-  - morluto/rea (https://github.com/morluto/rea) score=6043
-  - elementalsouls/Claude-BugHunter (https://github.com/elementalsouls/Claude-BugHunter) score=5812
+  - morluto/rea (https://github.com/morluto/rea) score=4396
+  - elementalsouls/Claude-BugHunter (https://github.com/elementalsouls/Claude-BugHunter) score=4385
+  - firecrawl/firecrawl (https://github.com/firecrawl/firecrawl) score=2840
 - Warnings:
   - none
 - Next run notes:

@@ -973,3 +973,20 @@
 - elementalsouls/Claude-BugHunter | score=5812 | https://github.com/elementalsouls/Claude-BugHunter
 - Warnings:
 - warning: none
+
+## 2026-12-04T13:37:27Z
+
+- Candidate count after merge: 303
+- Detailed repo count: 301
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-04T133727Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-04T133727Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- morluto/rea | score=4396 | https://github.com/morluto/rea
+- elementalsouls/Claude-BugHunter | score=4385 | https://github.com/elementalsouls/Claude-BugHunter
+- firecrawl/firecrawl | score=2840 | https://github.com/firecrawl/firecrawl
+- Warnings:
+- warning: none
