@@ -990,3 +990,20 @@
 - firecrawl/firecrawl | score=2840 | https://github.com/firecrawl/firecrawl
 - Warnings:
 - warning: none
+
+## 2026-12-07T10:36:18Z
+
+- Candidate count after merge: 305
+- Detailed repo count: 303
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-07T103618Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-07T103618Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- stablyai/orca | score=7038 | https://github.com/stablyai/orca
+- wrong-nebula/forma | score=6116 | https://github.com/wrong-nebula/forma
+- VoltAgent/awesome-design-md | score=4667 | https://github.com/VoltAgent/awesome-design-md
+- Warnings:
+- warning: none

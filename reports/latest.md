@@ -1,147 +1,129 @@
 # GitHub 趋势项目观察
 
+本次为 baseline 运行，没有 3 天增量数据，下一次运行才会有 delta；下文所有 stars/forks/subscribers 的 delta 字段均视为当前快照值，不代表近期增速。
+
 ## 本次结论
 
-本次 Top 3 项目呈现出两个明显方向：一是“把智能体从聊天框推向真实工具链”，`morluto/rea` 用 agent 做逆向工程、`elementalsouls/Claude-BugHunter` 用 Claude Code 技能包做安全测试，本质都是把大模型能力封装成可复用的领域技能；二是“为智能体补齐外部数据入口”，`firecrawl/firecrawl` 把网页抓取、清洗、转 Markdown 做成面向 LLM 的知识基础设施。三者共同点是：不再强调“模型本身”，而是强调围绕模型构建的技能、工具和数据结构。
-
-需要说明的是，本次为 baseline 运行，没有 3 天增量数据，下一次运行才会有 delta 对比；下文对增长趋势的判断主要基于当前 stars/forks 体量与 topic 分布，而非增量速率。
+三个项目分别代表三条正在成形的工程方向：**多智能体运行时与编排**（orca）、**面向 AI agent 的轻量原生几何内核**（forma）、**把设计系统沉淀为 agent 可读规范文档**（awesome-design-md）。它们的共同点是：不再把 AI 能力封装成“聊天框”，而是把 agent 当作需要运行时、工具接口和规范输入的一等工程对象。对计算机专业学生而言，这三个仓库分别对应“分布式任务调度与进程隔离”“几何计算与文件格式”“规范驱动的前端生成”三类可拆解、可做课程设计的题目。
 
 ## 报告重点
 
-- 三个项目都处在“AI 智能体 + 垂直领域”的交叉点，但落地形态不同：技能包、CLI 工具、数据管道。
-- 两个安全方向项目（rea、BugHunter）说明安全领域正在成为 agent 技能化的重要试验场。
-- firecrawl 的 AGPL-3.0 许可证与另两个 MIT 项目形成对比，值得作为“开源协议如何影响基础设施类项目采用”的观察样本。
+- orca 的看点是“用个人订阅驱动 bot 集群”的编排模型与 worktree/terminal 隔离思路，但 open issues 数量极高，成熟度需要谨慎判断。
+- forma 的看点是纯 Rust、极小体积、MCP 接口三件套，把 CAD/B-rep 建模从桌面软件重构成 agent 可调用的声明式管线。
+- awesome-design-md 不是代码项目而是语料/规范集合，价值在于“DESIGN.md 作为 agent 输入契约”这一模式，适合做规范解析与 UI 生成评测。
 
 ## Top 3 项目
 
-### 1. morluto/rea
+### 1. stablyai/orca
 
-- URL：https://github.com/morluto/rea
-
-#### 项目简介
-
-`rea` 是一个用 TypeScript 编写的、面向“逆向工程”的 agent 工具。从描述“Reverse engineer anything with agents, from app behavior down to native binaries”看，它试图让智能体参与从应用行为分析到原生二进制分析的全链路逆向工作。技术上可能结合了 CLI 驱动、MCP（Model Context Protocol）插件机制以及多语言分析能力（topics 覆盖 Android、C++、Java、Rust、Python、Node.js 等），任务目标是把原本高度依赖人工经验的逆向流程拆解成 agent 可调用的技能与工具。
-
-#### 为什么值得关注
-
-- stars 体量极大（约 48.9 万），forks 约 11.8 万，说明它已经形成较强的二次开发与分发生态；subscribers 仅 1822，说明“关注通知”的人相对少，更多是直接使用或 fork。
-- topics 里同时出现 `agent-skills`、`mcp`、`claude-code`、`dsh-plugin`，从命名看更像是一个围绕 agent 技能协议和插件体系构建的逆向工具箱，而不是单一脚本。
-- 最近 push 时间为 2026-12-04，属于近期活跃项目；open issues 约 1194，说明社区反馈量大，也意味着维护压力不小。
-- README 提供多达近 20 种语言版本，说明项目有明确的国际化意图，信息价值在于其文档结构本身可以作为“如何组织多语言开源文档”的参考。
-
-#### README 摘要
-
-中文说明：README 顶部是一个居中的多语言切换区，列出 English、简体中文、繁體中文、日本語、한국어 等近 20 种语言链接，指向 `docs/readme/` 下的对应文件。从结构看，README 主体应包含项目定位、能力介绍、使用方式与文档索引，但摘要只截取到语言导航部分，后续正文内容信息不足。
-
-摘要线索：`<div align="center"> **English** · [简体中文](docs/readme/README_zh.md) · ...`，说明项目把多语言文档作为一等公民，主 README 更像一个入口页。
-
-#### 具体怎么用
-
-建议从三个层面理解：第一，看 `docs/readme/` 下的多语言文档结构，判断项目如何组织“能力—技能—插件”的层次；第二，关注 topics 中 `mcp` 与 `agent-skills` 相关线索，理解它如何把逆向操作抽象成 agent 可调用的技能；第三，从 TypeScript 代码结构入手，观察 CLI 入口与插件加载机制，思考“领域工具如何被 agent 编排”这一通用问题。不建议一上来就跑通全流程，而是先读懂它的技能抽象层。
-
-#### 适合谁关注
-
-适合对安全工具、逆向工程、agent 技能体系感兴趣的学生和个人开发者；也适合想做“把某类专家操作封装成 agent 技能”课程设计或毕业设计的同学，把它当作技能抽象与插件架构的参考样本。
-
-#### 应用场景示例
-
-- 移动应用安全评估：在授权范围内分析 Android 应用的行为与二进制结构，辅助人工定位可疑逻辑。
-- 恶意样本初步分析：对原生二进制做结构化拆解，帮助分析人员快速建立样本画像。
-- 逆向教学实验：作为课程实验平台，让学生观察 agent 如何分步骤完成逆向任务。
-- 遗留系统理解：对缺乏文档的旧系统做行为与依赖分析，辅助迁移评估。
-
-#### 风险或局限
-
-- 逆向工程涉及法律与授权边界，项目本身不解决合规问题，使用者需自行确保授权。
-- stars 与 forks 体量异常大，需警惕数据本身可能包含非自然增长因素；本次无 delta 数据，无法判断真实增速。
-- open issues 约 1194，说明维护响应可能跟不上社区规模，生产成熟度需谨慎评估。
-- README 摘要信息有限，具体能力边界、依赖成本与工程复杂度需要进一步阅读文档才能判断。
-
-### 2. elementalsouls/Claude-BugHunter
-
-- URL：https://github.com/elementalsouls/Claude-BugHunter
+- URL：https://github.com/stablyai/orca
 
 #### 项目简介
 
-`Claude-BugHunter` 是一个面向漏洞挖掘与外部红队工作的 Claude Code 技能包，用 Python 编写。按描述，它包含 85 个技能、16 个 slash 命令、覆盖 24 类核心漏洞的 681 条已披露报告模式，以及企业身份与基础设施攻击矩阵。技术原理上，它把安全测试方法论沉淀为 Claude Code 可调用的技能与命令，并可能通过 Burp MCP 集成把工具链串起来，任务目标是让 agent 在授权测试中按结构化方法论执行检查。
+orca 属于 AI agent 运行时与编排领域，从描述和 topic 看，它让用户用自己已有的模型订阅（如 Claude Code、Codex、Grok 等）驱动一组 bot，并在桌面端、移动端和远程 runtime 上统一管理。技术上大概率涉及：多进程/多终端会话管理、git worktree 隔离（topic 中有 worktrees）、终端模拟（topic 中有 terminal、ghostty）、以及面向 agent 的调度与状态同步。它完成的任务是“把多个编码 agent 组织成可并行、可远程观察和控制的集群”，而不是单个对话式助手。
 
 #### 为什么值得关注
 
-- stars 约 3.5 万、forks 约 3464，subscribers 125，属于“使用型”项目而非“围观型”项目；delta_stars 3697 在本次数据中相对突出。
-- topics 覆盖 `ai-security`、`bug-bounty`、`claude-skills`、`red-team`，正好踩在“AI + 安全”与“agent 技能化”两个热点交叉处。
-- open issues 仅 7，说明项目维护者响应较积极或社区反馈渠道较集中，这对技能包类项目是加分项。
-- README 明确列出技能数量、命令数量、报告模式数量，这种“可审计的量化描述”本身就是值得学习的文档写法。
+star 量级（161885）和 fork 量级（10406）都极高，topic 覆盖 agent-ide、orchestration、swarm、worktrees、runtime、mobile-app，说明它试图同时解决“编排层”和“交互层”。最近 push 在 2026-12-07，仓库仍在活跃更新。但 open_issues 高达 11473，这是一个强信号：要么用户规模远超维护能力，要么问题分类/自动化治理不足，阅读时应把 issue 区当作“真实使用痛点地图”而不是缺陷清单。MIT 许可证对学习和二次开发友好。
 
 #### README 摘要
 
-中文说明：README 以 banner 图开头，随后用一句话概括项目定位，并列出核心量化指标（85 skills、16 slash commands、681 disclosed-report patterns、24 类漏洞、企业身份与基础设施攻击矩阵、engagement-folder 脚手架、Burp MCP 集成），并说明已在授权红队与公开训练平台（DVWA、OWASP Juice Shop、Hacker101 等）上使用过。整体结构偏向“能力清单 + 使用背景 + 集成方式”。
+中文说明：README 以项目 logo、下载量徽章、许可证徽章和 Discord 入口开头，属于典型的产品型 README 结构，通常后续会包含功能特性、支持的后端/模型、桌面与移动端形态、远程 runtime 说明、以及社区与贡献指引。从摘要片段看，它更偏“产品介绍 + 入口导航”，而非深度架构文档。
 
-摘要线索：`A self-contained Claude skill bundle ... 85 skills · 16 slash commands · 681 disclosed-report patterns ... Burp MCP integration`。
+摘要线索：标题区包含 orca.dev 官网链接、GitHub stars 徽章、跨 release 总下载量 SVG 徽章、MIT 许可证徽章和 Discord 邀请链接；描述强调“run a fleet of bots with your own subscription”，并列出 desktop、mobile、remote runtime 三种形态。
 
 #### 具体怎么用
 
-可以从三条线入手：第一，看技能目录如何按漏洞类别组织，理解“安全方法论如何被拆成可调用单元”；第二，看 slash 命令与技能之间的编排关系，思考 agent 工作流的设计模式；第三，看 Burp MCP 集成部分，理解外部安全工具如何通过 MCP 接入 agent。对课程设计而言，可以借鉴它的“技能 + 命令 + 报告模式库”三层结构，迁移到其他领域。
+建议从三条线理解：第一，看它如何抽象“一个 bot”的生命周期（启动、会话、终止），这对应 agent 运行时的核心状态机；第二，看 worktrees 相关设计，理解它如何用 git worktree 为并行 agent 提供互不干扰的工作目录，这是很值得借鉴的隔离手段；第三，看 terminal/ghostty 相关部分，理解终端复用与多路会话在 agent 场景下的改造点。数据流上可以顺着“用户订阅凭据 → bot 实例 → 终端/worktree → 远程 runtime 同步”这条链路读代码。issue 区可以按 orchestration、mobile、runtime 等关键词筛选，快速定位设计争议点。
 
 #### 适合谁关注
 
-适合对应用安全、红队、bug bounty 感兴趣的学生与个人开发者；也适合研究“如何把专家方法论编码成 agent 技能”的工程实践者，把它当作技能包设计的案例。
+适合对分布式任务调度、进程隔离、终端工具链感兴趣的学生；适合想做“本地多 agent 协作实验平台”的个人开发者；也适合研究型工程实践者用来观察“个人订阅制模型如何被组织成集群”这一产品形态。
 
 #### 应用场景示例
 
-- 授权渗透测试：在客户授权范围内，按结构化方法论对 Web 应用做漏洞排查。
-- 企业安全培训：作为红队训练平台，让学员观察 agent 如何组织检查步骤。
-- 漏洞报告辅助：基于已披露报告模式，辅助整理漏洞描述与复现路径。
-- 安全课程实验：在 DVWA、Juice Shop 等靶场上做教学演示。
+- 研发平台中的并行代码任务：多个 agent 分别在不同 worktree 上处理同一仓库的不同 issue，人工只做合并与审查。
+- 移动端远程运维：工程师在手机上查看和干预跑在远程 runtime 上的 agent 集群状态。
+- 教学实验环境：课程中让学生观察多个编码 agent 在同一代码库上的冲突与协调行为。
+- 自动化脚本编排：把重复性的仓库维护任务（如依赖升级、文档同步）分派给不同 bot 并行执行。
 
 #### 风险或局限
 
-- 安全工具天然具有双用途属性，使用者必须确保授权与合规，项目本身不提供法律保障。
-- “681 条报告模式”等量化描述来自 README 自述，未独立验证，需谨慎对待。
-- 依赖 Claude Code 生态，存在对特定平台与模型的绑定风险。
-- 技能包类项目的生产成熟度取决于技能质量与维护频率，open issues 少也可能意味着反馈样本不足。
+open issues 数量极大，说明维护压力或问题治理存在风险，不能默认其生产成熟度高；描述中“用自己的订阅”涉及第三方服务条款，实际使用边界需自行判断；项目同时覆盖桌面、移动、远程 runtime，工程复杂度高，阅读成本不低；README 摘要偏产品导向，架构细节可能分散在 docs 或代码中，信息完整性需进一步核实。
 
-### 3. firecrawl/firecrawl
+### 2. wrong-nebula/forma
 
-- URL：https://github.com/firecrawl/firecrawl
+- URL：https://github.com/wrong-nebula/forma
 
 #### 项目简介
 
-`firecrawl` 是一个用 TypeScript 编写的、面向 AI 智能体的网页数据基础设施。按描述，它把 agent 连接到 Web，并提供名为 Alexandria 的“其他一切”资料库。技术上涉及网页抓取、HTML 转 Markdown、数据抽取与搜索，任务目标是为 LLM 与 agent 提供干净、结构化的外部知识输入。
+forma 属于 3D 几何建模与 CAD 工具链领域，定位是“面向 AI agent 的 headless Blender 纯 Rust 重写”。从描述和 README 看，它包含三部分：B-rep/多面体建模引擎、CLI、以及 MCP server。技术原理上，它用声明式管线语言（Forma-Pipe）、语义化的边/面选择器、默认严格流形检查的 CSG 布尔运算、事务式快照，以及一个零 GPU 的 studio 渲染器，替代 Blender 的 bpy 脚本方式。它完成的任务是让 agent 能以结构化指令完成建模、布尔运算和预览输出，而不依赖庞大的桌面软件栈。
 
 #### 为什么值得关注
 
-- stars 约 21.7 万、forks 约 1.16 万，subscribers 532，属于典型的高使用量基础设施项目；delta_stars 2370 在本次数据中居中。
-- topics 覆盖 `ai-crawler`、`html-to-markdown`、`web-data-extraction`、`ai-search`，正好对应“RAG/agent 需要干净网页数据”这一刚需。
-- 最近 push 为 2026-12-04，活跃度高；open issues 约 875，说明使用面广、反馈多。
-- 许可证为 AGPL-3.0，与另两个 MIT 项目形成对比，对想研究“开源协议如何影响基础设施采用”的同学有观察价值。
+star（11972）与 fork（972）在几何类项目中属于较高水平，delta_stars 在当前快照中为 5185，说明关注度集中。topic 覆盖 3d、cad、mcp、step、3mf、gltf，说明它同时对接工业格式（STEP、3MF）和通用格式（glTF）。README 给出了与 stock headless Blender 的体积对比表，这种“用可量化对比讲清替代关系”的写法本身就有信息价值。GPL-3.0 许可证对二次分发有约束，学习阅读没问题，但若要做闭源衍生需注意。
 
 #### README 摘要
 
-中文说明：README 以居中 logo 开头，随后是许可证、PyPI 下载量、贡献者等徽章，说明项目同时提供 Python 客户端并重视社区指标展示。从结构看，README 主体应包含项目定位、功能特性、使用方式与文档链接，但摘要只截取到徽章区，后续正文信息不足。
+中文说明：README 结构清晰，先给一句话定位（纯 Rust、约 1.7 MB native / 约 0.8 MB WASM 的 headless 多面体建模引擎，含 CLI、WASM 和 MCP server），再放 hero 图，然后用一段话解释它替代 headless Blender 的哪些工作流，最后用表格对比体积等指标。整体是“定位 → 替代关系 → 量化对比”的技术型 README。
 
-摘要线索：`<img src=".../firecrawl_logo.png" ...>` 与许可证、下载量、贡献者徽章并列，说明项目把“可被集成”和“社区活跃”作为对外传达的重点。
+摘要线索：明确提到用单一纯 Rust 二进制替代 953 MB 桌面栈和脆弱的 bpy 脚本；核心能力包括 Forma-Pipe 声明式管线语言、语义边/面选择器、严格流形 CSG 布尔、事务式快照、内置零 GPU studio 渲染器；表格标题为 “Stock Headless Ble…”。
 
 #### 具体怎么用
 
-建议从数据流角度理解：输入是 URL 或站点，中间是抓取与清洗（HTML 转 Markdown、结构化抽取），输出是可供 LLM 消费的干净文本或结构化数据。可以重点看三块：抓取调度与限流设计、HTML 到 Markdown 的转换策略、以及面向 agent 的搜索/抽取接口抽象。对课程设计而言，可以借鉴它的“抓取—清洗—结构化”三段式管道，迁移到垂直领域数据采集。
+可以从三个模块切入：第一，Forma-Pipe 管线语言，理解它如何把建模操作表达成可序列化、可回放的声明式步骤，这是 agent 友好的关键；第二，语义选择器与严格流形布尔，理解几何选择如何从“坐标匹配”变成“语义匹配”，以及流形约束如何保证布尔结果可用；第三，MCP server 层，理解几何引擎如何被包装成 agent 可调用的工具接口。数据流上可沿“管线脚本 → 几何内核 → 快照/导出（STEP/3MF/glTF）→ 渲染预览”追踪。WASM 构建路径也值得单独看，它决定了能否在浏览器或沙箱中运行。
 
 #### 适合谁关注
 
-适合做 RAG、agent、知识库方向的学生与个人开发者；也适合研究“网页数据如何工程化地喂给 LLM”的工程实践者，把它当作数据管道设计的参考。
+适合对计算几何、CAD 内核、文件格式转换感兴趣的学生；适合想做“agent 调用几何工具”类课程设计或实验的个人开发者；也适合研究型工程实践者观察“如何把重型桌面软件重构为 agent 原生轻量组件”这一模式。
 
 #### 应用场景示例
 
-- 企业知识库构建：把内部文档站点与公开网页抓取清洗后，作为 RAG 语料。
-- 竞品与舆情监测：定期抓取目标站点，抽取结构化信息供分析。
-- 研发平台文档同步：把外部技术文档转成 Markdown，接入内部搜索。
-- 课程实验数据采集：为 NLP 或 agent 课程项目提供可控的网页数据源。
+- 工业零件参数化建模：agent 根据工程参数生成管线脚本，批量产出可导出的 STEP 模型。
+- 3D 打印前处理：在服务端对上传模型做流形检查与布尔修复，再输出 3MF。
+- 电商/展示场景的快速预览：用零 GPU 渲染器在无显卡服务器上生成 studio 风格预览图。
+- 设计工具集成：通过 MCP 接口把建模能力接入编码 agent，实现“描述即建模”的原型。
 
 #### 风险或局限
 
-- AGPL-3.0 许可证对商业闭源集成有约束，需评估合规成本。
-- 网页抓取涉及目标站点服务条款与 robots 协议，合规责任在使用方。
-- 抓取类项目对反爬、动态渲染、站点结构变化敏感，工程复杂度不低。
-- README 摘要信息有限，具体抽取能力与依赖成本需进一步阅读文档判断。
+README 中的体积对比是项目自述，未独立验证；B-rep 与严格流形 CSG 在复杂模型上的鲁棒性是几何领域的长期难题，实际能力边界需看测试与 issue；GPL-3.0 对商业闭源集成有约束；项目较新，生态与格式兼容性（STEP/3MF/glTF 的覆盖深度）信息不足；纯 Rust 重写意味着与 Blender 生态的插件/脚本不兼容，迁移成本需评估。
+
+### 3. VoltAgent/awesome-design-md
+
+- URL：https://github.com/VoltAgent/awesome-design-md
+
+#### 项目简介
+
+awesome-design-md 属于设计系统与 AI 辅助前端生成交叉领域，是一个 awesome-list 型仓库：收集针对流行品牌设计系统的 DESIGN.md 分析文件。它的思路是把设计规范（颜色、字体、间距、组件风格等）写成结构化的 Markdown 文档，作为编码 agent 的输入契约，让 agent 据此生成风格匹配的 UI。技术上不涉及运行时，核心是“规范文档格式 + 语料集合”，topic 中的 design-tokens、figma、vibe-coding 反映了它与设计工具和自然语言编程的关系。
+
+#### 为什么值得关注
+
+star（136327）和 fork（14948）极高，subscribers 497，说明它不仅被收藏也被大量复用。README 徽章显示 DESIGN.md 数量为 134，并有 last update 徽章，说明是持续维护的语料库。它的信息价值不在代码，而在于“DESIGN.md 这一文档形态是否足以约束 agent 的 UI 生成”这一可验证命题。MIT 许可证对复用友好。
+
+#### README 摘要
+
+中文说明：README 是典型 awesome-list 结构：顶部 logo、一句定位（开发者导向网站的设计系统 DESIGN.md 分析合集）、Awesome 徽章、DESIGN.md 数量徽章、最后更新徽章和 Discord 入口，后续通常是分类目录与条目列表。它更像索引和入口，具体内容分散在各 DESIGN.md 文件中。
+
+摘要线索：定位语为 “Curated collection of DESIGN.md analysis by developer focused websites”；徽章显示 DESIGN.md count 为 134；描述强调“Drop one into your project and let coding agents generate a matching UI”。
+
+#### 具体怎么用
+
+建议把它当作“规范语料”来研究而非直接使用：第一，抽取若干 DESIGN.md，比较它们的结构是否一致（是否有统一的 token 命名、组件描述粒度、示例片段），这直接决定 agent 解析的稳定性；第二，观察不同品牌的设计语言如何被压缩成文本，找出哪些信息在文本化过程中丢失；第三，可以自己写一个解析器，把 DESIGN.md 转成 design tokens 或 CSS 变量，验证“文档驱动 UI 生成”的可行性。数据流是“DESIGN.md → agent 提示/解析 → 组件与样式产出”，适合做小规模对照实验。
+
+#### 适合谁关注
+
+适合对前端工程、设计系统、提示工程交叉方向感兴趣的学生；适合想做“规范驱动代码生成”课程设计或实验的个人开发者；也适合研究型工程实践者用来构建 UI 生成质量的评测集。
+
+#### 应用场景示例
+
+- 企业内部设计规范落地：把品牌 DESIGN.md 作为 agent 输入，生成符合规范的内部工具页面。
+- 低代码/建站平台：用户选择某品牌风格，平台据此生成匹配的落地页初稿。
+- 设计系统迁移：对比新旧两版 DESIGN.md，辅助识别样式差异并生成迁移清单。
+- 教学评测：用同一批 DESIGN.md 测试不同编码 agent 的 UI 还原度，形成可复现的对比实验。
+
+#### 风险或局限
+
+它是语料集合而非可运行系统，价值高度依赖各 DESIGN.md 的质量与一致性，摘要未展示条目结构，一致性信息不足；品牌设计系统的文本化可能涉及商标与视觉资产使用边界，商用需谨慎；agent 生成 UI 的实际还原度缺少公开量化证据，不能默认“放入即可匹配”；作为 awesome-list，条目质量参差，维护依赖社区提交。
 
 ## 数据限制说明
 
