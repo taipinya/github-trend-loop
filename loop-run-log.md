@@ -1007,3 +1007,20 @@
 - VoltAgent/awesome-design-md | score=4667 | https://github.com/VoltAgent/awesome-design-md
 - Warnings:
 - warning: none
+
+## 2026-12-10T16:01:38Z
+
+- Candidate count after merge: 310
+- Detailed repo count: 309
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-10T160138Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-10T160138Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- stablyai/orca | score=11596 | https://github.com/stablyai/orca
+- larpcity/larp | score=10796 | https://github.com/larpcity/larp
+- microsoft/FreeHand | score=6281 | https://github.com/microsoft/FreeHand
+- Warnings:
+- warning: none
