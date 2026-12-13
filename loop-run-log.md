@@ -1024,3 +1024,20 @@
 - microsoft/FreeHand | score=6281 | https://github.com/microsoft/FreeHand
 - Warnings:
 - warning: none
+
+## 2026-12-13T15:06:02Z
+
+- Candidate count after merge: 309
+- Detailed repo count: 308
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-13T150602Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-13T150602Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- tiann/iDroid | score=8603 | https://github.com/tiann/iDroid
+- stablyai/orca | score=8029 | https://github.com/stablyai/orca
+- ccch1mneyyy/dsh-Go | score=7928 | https://github.com/ccch1mneyyy/dsh-Go
+- Warnings:
+- warning: none

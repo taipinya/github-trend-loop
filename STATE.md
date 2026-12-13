@@ -1,12 +1,12 @@
 # STATE
 
-- Last run: 2026-12-10T16:01:38Z
+- Last run: 2026-12-13T15:06:02Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-12-10T160138Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-12-10T160138Z.json
-- Candidate count after merge: 310
-- Detailed repo count: 309
+- Latest archived report path: reports/2026-12-13T150602Z-github-trends.md
+- Latest snapshot path: data/snapshots/2026-12-13T150602Z.json
+- Candidate count after merge: 309
+- Detailed repo count: 308
 - LLM provider: deepseek
 - Current limitations:
   - Trending HTML parsing may fail if GitHub changes page markup.
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - stablyai/orca (https://github.com/stablyai/orca) score=11596
-  - larpcity/larp (https://github.com/larpcity/larp) score=10796
-  - microsoft/FreeHand (https://github.com/microsoft/FreeHand) score=6281
+  - tiann/iDroid (https://github.com/tiann/iDroid) score=8603
+  - stablyai/orca (https://github.com/stablyai/orca) score=8029
+  - ccch1mneyyy/dsh-Go (https://github.com/ccch1mneyyy/dsh-Go) score=7928
 - Warnings:
   - none
 - Next run notes:
