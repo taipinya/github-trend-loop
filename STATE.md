@@ -1,12 +1,12 @@
 # STATE
 
-- Last run: 2026-12-13T15:06:02Z
+- Last run: 2026-12-16T12:55:29Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-12-13T150602Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-12-13T150602Z.json
-- Candidate count after merge: 309
-- Detailed repo count: 308
+- Latest archived report path: reports/2026-12-16T125529Z-github-trends.md
+- Latest snapshot path: data/snapshots/2026-12-16T125529Z.json
+- Candidate count after merge: 308
+- Detailed repo count: 307
 - LLM provider: deepseek
 - Current limitations:
   - Trending HTML parsing may fail if GitHub changes page markup.
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - tiann/iDroid (https://github.com/tiann/iDroid) score=8603
-  - stablyai/orca (https://github.com/stablyai/orca) score=8029
-  - ccch1mneyyy/dsh-Go (https://github.com/ccch1mneyyy/dsh-Go) score=7928
+  - stablyai/orca (https://github.com/stablyai/orca) score=9977
+  - twobirdsfly/Hentai-Park (https://github.com/twobirdsfly/Hentai-Park) score=8859
+  - BitterSecurity/Decepticon (https://github.com/BitterSecurity/Decepticon) score=8014
 - Warnings:
   - none
 - Next run notes:

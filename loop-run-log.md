@@ -1041,3 +1041,20 @@
 - ccch1mneyyy/dsh-Go | score=7928 | https://github.com/ccch1mneyyy/dsh-Go
 - Warnings:
 - warning: none
+
+## 2026-12-16T12:55:29Z
+
+- Candidate count after merge: 308
+- Detailed repo count: 307
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-16T125529Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-16T125529Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- stablyai/orca | score=9977 | https://github.com/stablyai/orca
+- twobirdsfly/Hentai-Park | score=8859 | https://github.com/twobirdsfly/Hentai-Park
+- BitterSecurity/Decepticon | score=8014 | https://github.com/BitterSecurity/Decepticon
+- Warnings:
+- warning: none
