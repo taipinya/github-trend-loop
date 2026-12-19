@@ -1,147 +1,115 @@
 # GitHub 趋势项目观察
 
-本次 Top 3 覆盖三个方向：多智能体编排与远程运行时（orca）、跨平台内容聚合客户端（Hentai-Park）、自主渗透测试智能体（Decepticon）。三者共同点是都把“多个外部服务/模型/站点”抽象成统一运行时或统一客户端，值得从架构与工程化角度拆解。
+本次为 baseline 运行，没有 3 天增量数据，下一次运行才会有 delta；下文涉及增长的数字均来自输入数据中的 delta 字段，仅作参考，不代表可复现的短期趋势。
 
 ## 本次结论
 
-- 三个项目都处于高热度区间，但热度结构不同：orca 是超大 star 基数上的持续增长，Hentai-Park 是短期内 star 与 fork 同步快速抬升，Decepticon 的 fork/star 比例最高（约 17.7%），说明“拿来改”的意愿强于单纯围观。
-- 从 topic 与 README 结构看，orca 和 Decepticon 都属于“智能体编排 + 工具调用”这一类工程问题，只是前者面向通用编码/终端工作流，后者面向安全测试工作流；Hentai-Park 则是典型的多源聚合 + 本地缓存 + 隐私控制的客户端工程。
-- 三者许可证差异明显：MIT（宽松）、AGPL-3.0（强传染性，网络服务也触发开源义务）、Apache-2.0（含专利授权条款），做课程设计或二次开发前必须先看许可证。
+本期 Top 3 都围绕“让 AI agent 真正操作设备或编排多个 agent”展开：freefall 是 macOS 上的语音+屏幕控制 agent，orca 是多 agent 舰队编排与远程运行时，dsh-Go 是把 coding agent 装进手机并遥控电脑的社区客户端。三者共同点是“agent 不再只是聊天窗口，而是获得输入输出通道、终端/桌面控制权和跨设备调度能力”，这正好对应计算机专业学生可以切入的课程设计方向：事件流架构、权限沙箱、跨端同步、agent 编排与可观测性。
 
 ## 报告重点
 
-- 关注“编排层”如何把异构后端（不同模型订阅、不同内容站点）统一成一套接口，这是三个项目共同的技术骨架。
-- 关注 issue 规模与维护信号：orca 的 open_issues 数量极大，需要区分“功能讨论”与“真实缺陷”。
-- 关注 README 的信息组织方式：多语言入口、徽章、下载统计等，反映项目的目标用户与发布节奏。
+- 关注 agent 的“感知—决策—执行”闭环如何落地：语音/屏幕感知、终端与 worktree 执行、移动端远程控制。
+- 关注工程复杂度：三个项目 open issues 都很多（1946 / 14530 / 1800），说明这类项目在权限、跨平台、模型兼容上问题密集，适合作为研究型工程实践对象。
+- 关注许可证差异：MIT 与 AGPL-3.0 对二次开发和课程项目分发的影响不同。
 
 ## Top 3 项目
 
-### 1. stablyai/orca
+### 1. walidboulanouar/freefall
+- URL：https://github.com/walidboulanouar/freefall
+
+#### 项目简介
+freefall 属于桌面 AI agent / computer-use 领域，定位是 macOS 上的语音+屏幕 agent，README 描述为“Talk, it clicks”，并声称可配合任意模型使用。从技术原理看，它可能由语音输入转写、屏幕截图或界面元素感知、LLM 决策、以及模拟点击/键盘操作等环节组成；topic 中出现 mcp、computer-use、screen-agent、voice-control，说明它可能通过 MCP 或类似工具协议把“看屏幕、点按钮”暴露给模型。项目语言标注为 Python，但 topic 同时包含 swift、swiftui，推测是 Python 负责 agent 逻辑、Swift/SwiftUI 负责 macOS 原生壳或权限相关部分。
+
+#### 为什么值得关注
+stars 31493、forks 5454、subscribers 118，delta_stars 17864、delta_forks 3040、delta_subscribers 85，增长信号很强，说明“语音控制桌面”这个交互范式正在被大量开发者关注。topic 覆盖 ai-agent、computer-use、desktop-agent、mcp、voice-assistant、screen-agent，信息密度高，能看出它想解决的是“自然语言驱动 GUI 操作”而不是普通聊天。最近 push 为 2026-12-18，维护活跃。open_issues 1946 也提示这是一个问题面很宽的项目，适合观察真实工程挑战。README 摘要只截取到 logo、CI、license、macOS 版本徽章等头部结构，完整 README 可能还有演示、架构、权限说明等章节，需要自行查看。
+
+#### README 摘要
+中文说明：从摘要片段看，README 开头是居中的 logo 图片（支持深浅色主题）、CI 状态徽章、MIT 许可证徽章、macOS 14+ 平台徽章，属于典型的“项目展示型”README 头部；后续内容在摘要中被截断，可能包含功能演示、安装/权限说明、模型配置和贡献指南，但无法从现有数据确认。
+
+摘要线索：
+- 标题与 logo：`Freefall`，带 dark/light 两套 logo 资源。
+- 徽章：GitHub Actions CI、MIT license、macOS 14 or later。
+- 描述句：`The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.`
+
+#### 具体怎么用
+建议从“感知—决策—执行”三段数据流入手理解：先找语音输入如何转成文本、屏幕信息如何被采集（截图、无障碍树还是视觉模型）、模型输出如何映射为点击/输入动作。可以重点看 MCP 相关模块，理解工具协议如何把桌面操作封装成模型可调用的能力；再看权限与安全相关代码，理解 macOS 辅助功能/屏幕录制权限如何被请求和约束。README 中的演示和架构图（若存在）适合先建立整体印象，再对照源码验证。不要把它当成安装教程来读，而是把它当成“桌面 agent 的工程解剖样本”。
+
+#### 适合谁关注
+适合对 computer-use、语音交互、桌面自动化感兴趣的学生和个人开发者；也适合想做“agent 权限沙箱”“GUI 操作可观测性”“跨模型工具调用”课程设计或毕业设计的同学。对研究型工程实践者，它的 MCP 与屏幕感知结合方式值得拆解。
+
+#### 应用场景示例
+- 客服质检：坐席在桌面端处理工单时，语音指令触发查询、填单、截图留证，减少手工切换窗口。
+- 工厂巡检：巡检人员在 macOS 终端上语音记录异常，agent 自动打开对应系统页面并填写巡检表单。
+- 研发平台：开发者用语音让 agent 打开日志面板、定位报错页面并复制关键信息到工单。
+- 无障碍辅助：行动不便用户通过语音完成桌面应用的点击与输入操作。
+
+#### 风险或局限
+README 摘要信息有限，无法确认其模型调用方式、隐私处理（屏幕内容是否上传）和权限模型。open_issues 1946 说明问题较多，生产成熟度需谨慎评估。macOS 14+ 的平台限制和辅助功能权限可能带来部署成本。虽然许可证为 MIT，但“任意模型”背后的 API 成本、延迟和稳定性未在数据中体现。topic 中出现 linux、windows，但描述明确是 macOS agent，跨平台支持程度不确定。
+
+### 2. stablyai/orca
 - URL：https://github.com/stablyai/orca
 
 #### 项目简介
-Orca 属于“AI 智能体编排 + 远程运行时”领域。从描述与 topic 看，它试图让用户用自己已有的订阅（如 Claude Code、Codex、Grok 等）驱动一“舰队”机器人，并在桌面端、移动端和远程运行时之间共享同一套任务执行能力。技术原理上，可能包含：统一的 agent 抽象层、终端/工作区（worktrees）隔离、任务调度与并发控制、以及面向移动端的远程控制通道。它完成的任务是：把原本分散在各个 CLI/IDE 里的编码智能体，收敛成一个可批量管理、可远程触发的运行时。
+orca 属于 AI agent 编排 / agent IDE / 远程运行时领域，描述是“用你自己的订阅运行一队 bot（如 Claude Code、Grok、Agy、Codex），支持桌面、移动端和远程 runtime”。从技术原理看，它可能是一个多 agent 调度层：管理多个终端会话或 worktree，把不同 coding agent 作为可替换的执行器，通过桌面/移动客户端和远程 runtime 统一控制。topic 中的 orchestration、swarm、worktrees、terminal、runtime、agent-ide 指向“多 agent 并行 + 隔离工作区 + 终端集成”的架构，TypeScript 语言也符合桌面/Web 客户端与编排服务的常见选型。
 
 #### 为什么值得关注
-- 数据面：stars 约 18.8 万、forks 约 1.2 万，本次 delta_stars 为 8817、delta_forks 为 555，说明在超大基数上仍有明显增量；subscribers 仅 214，属于“围观多、深度订阅少”的典型形态。
-- topic 覆盖 agent-ide、swarm、worktrees、terminal、runtime、orchestration，指向的是“多智能体并发 + 工作区隔离”这一工程难点，而不是单点功能。
-- 最近 push 时间很新，README 含下载统计徽章与 Discord 入口，说明项目有持续发布与社区运营节奏。
-- open_issues 高达 13799，这个数字本身是重要信号：既可能是高活跃度，也可能意味着需求积压，需要进一步分辨。
+stars 195071、forks 12617、subscribers 219，delta_stars 7198、delta_forks 509、delta_subscribers 5，体量极大且仍在增长。topic 覆盖 claude-code、codex、opencode、ghostty、worktrees、swarm、mobile-app，能看出它试图解决“多个 coding agent 并行工作时的隔离、调度和远程访问”问题，这是当前 agent 工程化的核心痛点之一。最近 push 为 2026-12-19，维护活跃。open_issues 14530 非常高，说明用户规模和问题面都很大，适合观察真实生产级 agent 编排的复杂性。README 摘要只显示头部徽章和 Discord 链接，完整结构需自行查看。
 
 #### README 摘要
-中文说明：README 顶部是居中的项目图标与标题，随后是 stars、下载量、许可证、Discord 等徽章，整体结构偏向“产品化首页”——先给定位与入口，再给社区与发布信息。从摘要线索看，它更像是在介绍“用你自己的订阅跑一队 bot，支持桌面、移动与远程运行时”这一核心卖点，而非逐条罗列安装步骤。
+中文说明：摘要片段显示 README 头部是居中 logo、项目名 Orca、GitHub stars 徽章、release 下载量徽章、MIT 许可证徽章和 Discord 社区徽章；后续内容被截断，可能包含功能特性、支持的后端 agent、桌面/移动端说明和 runtime 部署方式，但无法从现有数据确认。
 
 摘要线索：
-- 标题区包含项目图标与 `Orca` 名称。
-- 徽章包含 GitHub stars、跨版本总下载量、MIT 许可证、Discord 社区。
-- 描述强调“fleet of bots”“your own subscription”“desktop, mobile and remote runtime”。
+- 标题与 logo：`Orca`，带 `resources/build/icon.png`。
+- 徽章：GitHub stars、release 总下载量、MIT license、Discord。
+- 描述句：`Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.`
 
 #### 具体怎么用
-建议从三条线入手理解，而不是先跑安装：
-- 编排层：找 agent 抽象与调度相关模块，看它如何把不同后端（Claude Code、Codex、Grok 等）适配成统一接口，这是最值得借鉴的设计。
-- 隔离层：结合 topic 中的 `worktrees` 与 `terminal`，看它如何为并发任务分配独立工作区，避免多个 bot 互相踩文件。
-- 运行时层：看桌面端、移动端与远程运行时之间的通信边界，理解“本地执行 + 远程控制”的分层方式。
-- 资料面：README 的徽章与 Discord 入口可作为判断发布节奏和社区活跃度的辅助信息。
+建议从“agent 执行器抽象”和“工作区隔离”两条线入手：看它如何把 Claude Code、Codex 等不同 CLI agent 统一成可调度的 bot，如何用 worktree 或终端会话隔离并行任务，以及桌面/移动端与远程 runtime 之间的通信协议。可以重点研究 orchestration 模块的任务队列、状态同步和失败恢复逻辑；再看 terminal/ghostty 集成，理解 agent 输出如何被捕获和展示。README 中的功能列表和架构说明（若存在）适合先建立全局图，再对照 TypeScript 源码理解数据流。适合把它当作“多 agent 编排系统”的案例来读，而不是照着装。
 
 #### 适合谁关注
-适合对多智能体系统、终端自动化、远程开发环境感兴趣的学生与个人开发者；也适合想做“课程设计级别的任务调度器/工作区隔离实验”的研究型工程实践者。对只想单机用某个编码助手的人，价值主要在架构参考而非直接替代。
+适合对 agent 编排、终端工具、远程开发环境感兴趣的学生和个人开发者；适合想做“多 agent 任务调度”“worktree 隔离”“移动端远程控制开发机”课程设计或开源贡献的同学。对研究型工程实践者，它的多后端适配和状态同步是很好的研究素材。
 
 #### 应用场景示例
-- 研发平台：把代码审查、依赖升级、文档同步等重复性任务分派给多个 bot，在独立 worktree 中并行执行后统一汇总。
-- 客服/运营自动化：用移动端远程触发 bot 处理批量工单分类与回复草稿，桌面端负责审核。
-- 工厂巡检类任务编排：把巡检脚本、日志分析、报告生成拆成多个 agent 步骤，由统一运行时调度并保留执行记录。
-- 教学实验：作为“多智能体并发 + 工作区隔离”的案例，改造出一个小型任务编排器用于课程项目。
+- 代码审查：并行启动多个 agent 分别检查不同 PR 或不同模块，汇总审查意见到统一面板。
+- 研发平台：团队用远程 runtime 托管 agent 舰队，开发者在手机端查看任务进度并批准合并。
+- 企业知识库：多个 agent 分别处理文档抽取、问答生成和链接校验，由编排层统一调度。
+- 自动化运维：用 worktree 隔离不同修复任务，agent 在独立分支上执行并等待人工确认。
 
 #### 风险或局限
-- open_issues 数量极大，需求与缺陷混杂，维护响应能力需要实际观察，不能仅凭 star 判断成熟度。
-- 依赖多个外部模型订阅与 CLI 工具，运行成本与可用性受第三方服务条款影响，工程复杂度不低。
-- 移动端 + 远程运行时涉及凭证与权限管理，安全边界需要自行评估。
-- MIT 许可证宽松，但“用自己订阅驱动 bot”可能触及第三方服务的使用条款，需自行确认合规性。
+open_issues 14530 极高，说明项目问题面和维护压力都很大，生产成熟度需要谨慎判断。依赖用户自己的订阅和多个第三方 agent CLI，版本兼容和 API 变更可能带来持续维护成本。README 摘要信息有限，无法确认远程 runtime 的安全模型、多租户隔离和权限控制。许可证为 MIT，但“yc-backed”topic 提示背后有商业实体，长期开源策略需关注。移动端与桌面端功能一致性也未在数据中体现。
 
-### 2. twobirdsfly/Hentai-Park
-- URL：https://github.com/twobirdsfly/Hentai-Park
+### 3. ccch1mneyyy/dsh-Go
+- URL：https://github.com/ccch1mneyyy/dsh-Go
 
 #### 项目简介
-Hentai-Park 属于“跨平台内容聚合客户端”领域，面向成人内容资源（图集、视频、音声、小说、游戏等）。从描述与 README 看，它完成的任务是：把多个站点的资源通过统一搜索、排行榜、阅读/播放、订阅追更、离线下载与隐私控制整合到一个客户端里。技术原理上，可能包含多源适配器、统一内容模型、本地缓存/离线存储、订阅同步与隐私保护机制（如本地加密或访问控制）。语言为 TypeScript，符合跨平台客户端（可能基于 Web 技术栈或桌面/移动壳）的常见选型。
+dsh-Go 属于移动端 coding agent 客户端 / 远程 agent 控制领域，描述是“DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑”。从技术原理看，它可能是 DeepSeek Harness 的社区客户端，用 Flutter/Dart 构建 Android、iOS、HarmonyOS、Windows 多端界面，既能本机运行 agent，也能通过远程连接控制电脑上的 coding agent。topic 中的 deepseek-harness、dsh-plugin、dsh-tui、coding-agent、flutter 指向“移动端壳 + 插件/TUI 后端 + 远程会话”的架构。
 
 #### 为什么值得关注
-- 数据面：stars 约 1.8 万、forks 约 2155，本次 delta_stars 为 7226、delta_forks 为 770，短期增速显著；subscribers 43 但 delta_subscribers 为 13，订阅转化相对活跃。
-- 无 topic 标签，说明项目未做主题运营，热度更多来自内容需求本身而非技术社区传播。
-- open_issues 仅 37，相对 star 规模很小，可能意味着 issue 管理较集中或用户更倾向在别处反馈。
-- README 提供 8 种语言入口，说明作者在有意做国际化，这对研究“多语言文档组织”也有参考价值。
+stars 64172、forks 2463、subscribers 134，delta_stars 5899、delta_forks 165、delta_subscribers 8，增长明显。topic 覆盖 android-app、flutter、deepseek、coding-agent、dsh-plugin，说明它把“coding agent 从桌面搬到手机”作为核心卖点，这对移动端远程开发、碎片化时间处理任务很有启发。最近 push 为 2026-12-19，维护活跃。open_issues 1800 提示问题不少。README 摘要显示多语言 README（英、中、日、俄、韩、西）和架构文档链接，信息组织较完整，适合学习开源项目文档结构。许可证为 AGPL-3.0，需要特别注意。
 
 #### README 摘要
-中文说明：README 顶部是多语言切换链接（简中、繁中、日、韩、英、西、俄、阿），随后是横幅图与一句定位语，再往下是下载徽章。整体结构是“多语言入口 → 产品定位 → 下载/发布”，偏向面向终端用户的产品说明，而非开发者文档。
+中文说明：摘要片段显示 README 顶部是多语言切换（English、简体中文、日本語、Русский、한국어、Español），接着是深浅色 hero 图，然后说明它是 DeepSeek Harness 及其他 coding agent 的社区客户端，支持 Android、iOS、HarmonyOS、Windows，并提供用户指南和架构文档链接。后续可能包含功能列表、截图、插件说明和贡献指南，但摘要被截断，无法确认全部内容。
 
 摘要线索：
-- 多语言 README 分布在 `docs/i18n/` 下，主 README 为简体中文。
-- 定位语强调“发现、阅读、观看与收藏，一站完成”。
-- 内容覆盖本子、里番、JAV、写真、视频、小说与游戏，强调跨站检索与内容管理。
-- 含最新 release 下载徽章。
+- 多语言链接：`README.zh.md`、`README.ja.md`、`README.ru.md`、`README.ko.md`、`README.es.md`。
+- hero 图：`docs/assets/hero-en-dark.webp` / `hero-en-light.webp`，alt 为 `DSH Go: Your AI agents, in your pocket`。
+- 描述句：`A community client for DeepSeek Harness and other coding agents, on Android · iOS · HarmonyOS · Windows`。
+- 文档链接：`docs/guide/README.md`（用户指南）、`docs/architecture.md`（架构）。
 
 #### 具体怎么用
-- 聚合层：看它如何定义统一的内容模型（图集/视频/音声/小说/游戏），以及不同站点适配器如何映射到该模型，这是多源聚合的核心难点。
-- 检索与排行：关注统一搜索如何合并多源结果、如何处理排序与去重。
-- 离线与订阅：看本地缓存策略、追更同步机制，以及离线下载的存储组织方式。
-- 隐私控制：关注访问控制、本地数据保护相关实现，这是该类客户端区别于普通聚合器的关键。
-- 文档面：多语言 README 的组织方式可作为“国际化文档结构”的参考样例。
+建议先读 `docs/architecture.md` 建立整体架构认知，再对照 Dart/Flutter 代码理解移动端如何与 agent 后端通信：是本机运行 agent 进程，还是通过远程会话连接电脑上的 dsh-tui/插件。可以重点看 dsh-plugin 相关模块，理解插件如何扩展 agent 能力；再看多端适配层，理解 Flutter 如何同时覆盖 Android、iOS、HarmonyOS、Windows。README 的多语言结构本身也值得学习，适合作为“开源项目文档组织”的参考。不要把它当安装教程，而是当作“移动端 agent 客户端”的架构样本。
 
 #### 适合谁关注
-适合对多源聚合、跨平台客户端、本地缓存与隐私控制感兴趣的学生和个人开发者；也适合想研究“统一内容模型 + 适配器模式”的工程实践者。内容属性特殊，建议仅从架构与工程角度研究，注意合规与年龄限制。
+适合对移动端开发、Flutter、coding agent 远程控制感兴趣的学生和个人开发者；适合想做“手机遥控开发机”“移动端 agent 会话管理”“插件化 agent 客户端”课程设计或个人项目的同学。对研究型工程实践者，它的多端架构和远程会话协议值得拆解。
 
 #### 应用场景示例
-- 企业知识库：借鉴其多源适配器 + 统一检索思路，把内部文档、Wiki、工单系统聚合成一个检索入口。
-- 媒体资源管理：参考其图集/视频/音频的统一内容模型与离线缓存，用于内部素材库的检索与下载管理。
-- 订阅追更系统：把“订阅 + 增量同步 + 离线可用”的模式迁移到行业资讯或课程更新提醒场景。
-- 隐私敏感客户端：参考其隐私控制设计，用于需要本地数据保护的阅读类或资料类应用。
+- 研发平台：开发者在通勤路上用手机查看电脑上 agent 的构建/测试进度，并发送继续或回滚指令。
+- 代码审查：在手机端接收 agent 生成的审查摘要，快速批准或要求补充检查。
+- 工厂巡检：巡检人员用手机端 agent 记录问题并远程触发电脑上的脚本生成报告。
+- 企业知识库：移动端 agent 连接内网知识库，现场人员语音或文本提问并获取操作指引。
 
 #### 风险或局限
-- 内容领域涉及成人资源，存在明显的合规、年龄限制与版权风险，不适合直接用于公开教学或商业场景。
-- AGPL-3.0 许可证传染性强，若基于其代码提供网络服务，需评估开源义务。
-- 依赖第三方站点，接口变动、反爬与可用性风险高，长期维护成本不确定。
-- 无 topic 标签、issue 数量少，社区治理与问题追踪的透明度有限。
-
-### 3. BitterSecurity/Decepticon
-- URL：https://github.com/BitterSecurity/Decepticon
-
-#### 项目简介
-Decepticon 属于“自主渗透测试 / 红队智能体”领域。描述为“Autonomous Hacking Agent for Red Team”，topic 包含 agent、ai-penetration-testing、autonomous-exploit-testing、langchain、langgraph、llm、pentest 等。技术原理上，从 topic 看更像是基于 LLM 与 LangChain/LangGraph 构建的多步骤智能体：把侦察、枚举、漏洞验证等渗透测试流程拆成可编排的节点，由模型决定下一步动作并调用工具。它完成的任务是：在授权测试范围内，自动化执行部分红队工作流。
-
-#### 为什么值得关注
-- 数据面：stars 约 1.7 万、forks 约 3055，本次 delta_stars 为 5747、delta_forks 为 1056；fork/star 比例约 17.7%，在三个项目中最高，说明“拿来改/二次开发”的意愿强。
-- subscribers 94、delta_subscribers 23，深度关注比例相对较高，符合安全工具类项目的用户特征。
-- topic 明确指向 LangChain/LangGraph，说明其编排层有可读的图结构，适合研究“智能体工作流”的实现方式。
-- open_issues 92，规模适中，便于观察问题类型；最近 push 时间很新。
-
-#### README 摘要
-中文说明：README 顶部是语言切换（英文、韩文）与项目 logo 横幅，随后是居中的项目标题与简介。从摘要线索看，它更像是在介绍“自主红队智能体”的定位与能力边界，可能包含工作流说明、使用前提与免责声明类内容，但摘要未展示完整章节。
-
-摘要线索：
-- 提供英文与韩文 README（`README_KO.md`）。
-- 含 logo 横幅与居中标题 `Decepticon — Auton...`。
-- 描述强调“Autonomous Hacking Agent for Red Team”。
-
-#### 具体怎么用
-- 编排图：从 LangGraph 相关代码入手，看它如何把渗透测试阶段建模成节点与边，以及模型在哪个环节做决策。
-- 工具层：看它封装了哪些外部工具（扫描器、枚举工具等），以及工具调用的权限与范围控制。
-- 状态与记忆：关注智能体如何在多步任务中维护上下文、记录发现，这是自主测试类项目最容易出问题的地方。
-- 安全边界：重点看它如何限制目标范围、如何处理授权与日志，这比“能不能跑通”更值得研究。
-- 文档面：结合英文/韩文 README 对比，观察作者如何表述能力边界与免责声明。
-
-#### 适合谁关注
-适合对 LLM 智能体、安全自动化、LangGraph 工作流感兴趣的学生与研究型工程实践者；也适合想做“智能体编排 + 工具调用”课程设计的人，把安全场景替换成自己的领域任务。不适合无授权测试环境经验的人直接上手实战。
-
-#### 应用场景示例
-- 企业授权渗透测试：在明确授权范围内，用智能体完成资产发现、服务枚举与初步漏洞验证，人工负责复核与报告。
-- 安全教学实验：在隔离靶场中观察智能体如何规划测试步骤，用于讲解“智能体决策 + 工具调用”的工作流。
-- 漏洞管理平台：把扫描结果交给智能体做初步归类与复现步骤整理，减少人工初筛工作量。
-- 红蓝对抗演练：作为红队辅助工具，在受控环境中生成测试路径建议，供安全团队评估。
-
-#### 风险或局限
-- 自主渗透测试工具存在被滥用的风险，必须在授权与隔离环境中使用，合规责任在使用者。
-- 依赖 LLM 与外部工具链，模型幻觉可能导致误判或危险操作，生产成熟度需要谨慎评估。
-- Apache-2.0 许可证含专利授权条款，商用前需确认义务；但工具本身的安全责任不在许可证覆盖范围内。
-- 从摘要看 README 信息有限，能力边界、支持的工具范围与限制条件需要进一步阅读完整文档确认。
+许可证为 AGPL-3.0，对二次开发、课程项目分发和商业使用有较强约束，需要先理解 AGPL 义务。README 摘要信息有限，无法确认远程连接的安全认证、端到端加密和本机运行 agent 的资源消耗。open_issues 1800 说明问题较多，生产成熟度需谨慎评估。依赖 DeepSeek Harness 生态，上游变更可能带来兼容成本。多端支持（尤其 HarmonyOS）的实际完成度未在数据中体现。
 
 ## 数据限制说明
 

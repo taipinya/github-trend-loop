@@ -1058,3 +1058,20 @@
 - BitterSecurity/Decepticon | score=8014 | https://github.com/BitterSecurity/Decepticon
 - Warnings:
 - warning: none
+
+## 2026-12-19T07:06:15Z
+
+- Candidate count after merge: 303
+- Detailed repo count: 302
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-19T070615Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-19T070615Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- walidboulanouar/freefall | score=24419 | https://github.com/walidboulanouar/freefall
+- stablyai/orca | score=8276 | https://github.com/stablyai/orca
+- ccch1mneyyy/dsh-Go | score=6314 | https://github.com/ccch1mneyyy/dsh-Go
+- Warnings:
+- warning: none
