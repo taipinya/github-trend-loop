@@ -1,12 +1,12 @@
 # STATE
 
-- Last run: 2026-12-19T07:06:15Z
+- Last run: 2026-12-22T08:04:24Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-12-19T070615Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-12-19T070615Z.json
-- Candidate count after merge: 303
-- Detailed repo count: 302
+- Latest archived report path: reports/2026-12-22T080424Z-github-trends.md
+- Latest snapshot path: data/snapshots/2026-12-22T080424Z.json
+- Candidate count after merge: 304
+- Detailed repo count: 304
 - LLM provider: deepseek
 - Current limitations:
   - Trending HTML parsing may fail if GitHub changes page markup.
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - walidboulanouar/freefall (https://github.com/walidboulanouar/freefall) score=24419
-  - stablyai/orca (https://github.com/stablyai/orca) score=8276
-  - ccch1mneyyy/dsh-Go (https://github.com/ccch1mneyyy/dsh-Go) score=6314
+  - anthropics/rattle (https://github.com/anthropics/rattle) score=21978
+  - walidboulanouar/freefall (https://github.com/walidboulanouar/freefall) score=10002
+  - stablyai/orca (https://github.com/stablyai/orca) score=9439
 - Warnings:
   - none
 - Next run notes:

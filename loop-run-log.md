@@ -1075,3 +1075,20 @@
 - ccch1mneyyy/dsh-Go | score=6314 | https://github.com/ccch1mneyyy/dsh-Go
 - Warnings:
 - warning: none
+
+## 2026-12-22T08:04:24Z
+
+- Candidate count after merge: 304
+- Detailed repo count: 304
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-22T080424Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-22T080424Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- anthropics/rattle | score=21978 | https://github.com/anthropics/rattle
+- walidboulanouar/freefall | score=10002 | https://github.com/walidboulanouar/freefall
+- stablyai/orca | score=9439 | https://github.com/stablyai/orca
+- Warnings:
+- warning: none

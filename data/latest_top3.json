@@ -1,7 +1,46 @@
 {
-  "run_at": "2026-12-19T07:06:15Z",
+  "run_at": "2026-12-22T08:04:24Z",
   "baseline": false,
   "repos": [
+    {
+      "full_name": "anthropics/rattle",
+      "html_url": "https://github.com/anthropics/rattle",
+      "description": "",
+      "homepage": "",
+      "language": "Rust",
+      "topics": [],
+      "stars": 30482,
+      "forks": 2479,
+      "subscribers": 219,
+      "open_issues": 620,
+      "created_at": "2026-12-17T15:10:54Z",
+      "updated_at": "2026-12-22T08:04:48Z",
+      "pushed_at": "2026-12-17T18:59:46Z",
+      "archived": false,
+      "disabled": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "sources": [
+        "search:created:>2026-11-22 stars:>50"
+      ],
+      "readme_summary": "# Rattle Research preview. Not maintained and not accepting contributions. > [!WARNING] > Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code. Rattle is a Rust-like, dependently-typed language with the following goals: - **Correctness**: Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor. It includes memory safety by default but scales up to functional correctness proofs of large systems, and it clearly states its assumptions on its environment. - **Fast compilation**: Rattle aims for 10x faster debug builds than Rust and fast incre…",
+      "readme_length": 11653,
+      "delta_stars": 17927,
+      "delta_subscribers": 100,
+      "delta_forks": 1758,
+      "score_parts": {
+        "delta_stars": 17927,
+        "delta_subscribers_weighted": 500,
+        "delta_forks_weighted": 3516,
+        "recent_push_bonus": 20,
+        "readme_bonus": 15,
+        "topic_bonus": 0,
+        "awesome_penalty": 0,
+        "stale_penalty": 0,
+        "baseline_star_hint": 0
+      },
+      "trend_score": 21978
+    },
     {
       "full_name": "walidboulanouar/freefall",
       "html_url": "https://github.com/walidboulanouar/freefall",
@@ -28,30 +67,30 @@
         "voice-control",
         "windows"
       ],
-      "stars": 31493,
-      "forks": 5454,
-      "subscribers": 118,
-      "open_issues": 1946,
+      "stars": 39100,
+      "forks": 6569,
+      "subscribers": 141,
+      "open_issues": 2378,
       "created_at": "2026-12-15T00:03:35Z",
-      "updated_at": "2026-12-19T07:06:31Z",
-      "pushed_at": "2026-12-18T07:10:27Z",
+      "updated_at": "2026-12-22T08:04:25Z",
+      "pushed_at": "2026-12-21T03:58:22Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "search:created:>2026-11-19 stars:>50",
-        "search:topic:ai-agent stars:>50 pushed:>2026-11-19"
+        "search:created:>2026-11-22 stars:>50",
+        "search:topic:ai-agent stars:>50 pushed:>2026-11-22"
       ],
       "readme_summary": "<h1 align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/freefall-logo-dark.png\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/freefall-logo-light.png\"> <img src=\"assets/freefall-logo-light.png\" alt=\"Freefall\" width=\"320\"> </picture> </h1> <p align=\"center\"> <a href=\"https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml\"><img src=\"https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a> <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-blue\" alt=\"License: MIT\"></a> <img src=\"https://img.shields.io/badge/macOS-14%2B-black?logo=apple\" alt=\"macOS 14 or later\"> <img src=\"https…",
       "readme_length": 12000,
-      "delta_stars": 17864,
-      "delta_subscribers": 85,
-      "delta_forks": 3040,
+      "delta_stars": 7607,
+      "delta_subscribers": 23,
+      "delta_forks": 1115,
       "score_parts": {
-        "delta_stars": 17864,
-        "delta_subscribers_weighted": 425,
-        "delta_forks_weighted": 6080,
+        "delta_stars": 7607,
+        "delta_subscribers_weighted": 115,
+        "delta_forks_weighted": 2230,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 15,
@@ -59,7 +98,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 24419
+      "trend_score": 10002
     },
     {
       "full_name": "stablyai/orca",
@@ -89,30 +128,29 @@
         "worktrees",
         "yc-backed"
       ],
-      "stars": 195071,
-      "forks": 12617,
-      "subscribers": 219,
-      "open_issues": 14530,
+      "stars": 203307,
+      "forks": 13191,
+      "subscribers": 223,
+      "open_issues": 15460,
       "created_at": "2026-03-17T03:28:57Z",
-      "updated_at": "2026-12-19T07:06:36Z",
-      "pushed_at": "2026-12-19T07:05:09Z",
+      "updated_at": "2026-12-22T08:05:06Z",
+      "pushed_at": "2026-12-22T08:05:13Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "trending:weekly",
-        "search:pushed:>2026-12-05 stars:>200"
+        "search:pushed:>2026-12-08 stars:>200"
       ],
       "readme_summary": "<h1 align=\"center\"> <a href=\"https://orca.dev\"><img src=\"resources/build/icon.png\" alt=\"Orca\" width=\"64\" valign=\"middle\" /></a> Orca </h1> <p align=\"center\"> <a href=\"https://github.com/stablyai/orca\"><img src=\"https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C\" alt=\"GitHub stars\" /></a> <a href=\"https://github.com/stablyai/orca/releases\"><img src=\"docs/assets/readme-downloads.svg\" alt=\"Total downloads across all releases\" /></a> <img src=\"https://img.shields.io/badge/license-MIT-08C?style=flat\" alt=\"License: MIT\" /> <a href=\"https://discord.gg/fzjDKHxv8Q\"><img src=\"https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white\" alt=\"Joi…",
       "readme_length": 12000,
-      "delta_stars": 7198,
-      "delta_subscribers": 5,
-      "delta_forks": 509,
+      "delta_stars": 8236,
+      "delta_subscribers": 4,
+      "delta_forks": 574,
       "score_parts": {
-        "delta_stars": 7198,
-        "delta_subscribers_weighted": 25,
-        "delta_forks_weighted": 1018,
+        "delta_stars": 8236,
+        "delta_subscribers_weighted": 20,
+        "delta_forks_weighted": 1148,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -120,58 +158,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 8276
-    },
-    {
-      "full_name": "ccch1mneyyy/dsh-Go",
-      "html_url": "https://github.com/ccch1mneyyy/dsh-Go",
-      "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
-      "homepage": "",
-      "language": "Dart",
-      "topics": [
-        "ai-agent",
-        "android",
-        "android-app",
-        "coding-agent",
-        "deepseek",
-        "deepseek-harness",
-        "dsh",
-        "dsh-plugin",
-        "dsh-tui",
-        "flutter",
-        "llm"
-      ],
-      "stars": 64172,
-      "forks": 2463,
-      "subscribers": 134,
-      "open_issues": 1800,
-      "created_at": "2026-10-25T08:09:52Z",
-      "updated_at": "2026-12-19T07:06:28Z",
-      "pushed_at": "2026-12-19T00:58:30Z",
-      "archived": false,
-      "disabled": false,
-      "fork": false,
-      "license": "AGPL-3.0",
-      "sources": [
-        "search:topic:ai-agent stars:>50 pushed:>2026-11-19"
-      ],
-      "readme_summary": "<p align=\"center\"> <b>English</b> · <a href=\"README.zh.md\">简体中文</a> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.ru.md\">Русский</a> · <a href=\"README.ko.md\">한국어</a> · <a href=\"README.es.md\">Español</a> </p> <p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/hero-en-dark.webp\"> <img src=\"docs/assets/hero-en-light.webp\" alt=\"DSH Go: Your AI agents, in your pocket\" width=\"100%\"> </picture> </p> <p align=\"center\"> A community client for DeepSeek Harness and other coding agents, on <b>Android · iOS · HarmonyOS · Windows</b> (<a href=\"docs/guide/README.md\">user guide</a> · <a href=\"docs/architecture.md\">architecture</a>). </p> <p align=\"center\"> <a…",
-      "readme_length": 12000,
-      "delta_stars": 5899,
-      "delta_subscribers": 8,
-      "delta_forks": 165,
-      "score_parts": {
-        "delta_stars": 5899,
-        "delta_subscribers_weighted": 40,
-        "delta_forks_weighted": 330,
-        "recent_push_bonus": 20,
-        "readme_bonus": 15,
-        "topic_bonus": 10,
-        "awesome_penalty": 0,
-        "stale_penalty": 0,
-        "baseline_star_hint": 0
-      },
-      "trend_score": 6314
+      "trend_score": 9439
     }
   ]
 }
