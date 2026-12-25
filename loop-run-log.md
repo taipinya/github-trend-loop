@@ -1092,3 +1092,20 @@
 - stablyai/orca | score=9439 | https://github.com/stablyai/orca
 - Warnings:
 - warning: none
+
+## 2026-12-25T08:13:58Z
+
+- Candidate count after merge: 310
+- Detailed repo count: 310
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-25T081358Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-25T081358Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- stablyai/orca | score=10005 | https://github.com/stablyai/orca
+- ccch1mneyyy/dsh-Go | score=7729 | https://github.com/ccch1mneyyy/dsh-Go
+- walidboulanouar/freefall | score=5339 | https://github.com/walidboulanouar/freefall
+- Warnings:
+- warning: none
