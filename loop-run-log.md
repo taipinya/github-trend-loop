@@ -1109,3 +1109,20 @@
 - walidboulanouar/freefall | score=5339 | https://github.com/walidboulanouar/freefall
 - Warnings:
 - warning: none
+
+## 2026-12-28T08:55:00Z
+
+- Candidate count after merge: 310
+- Detailed repo count: 310
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-28T085500Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-28T085500Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- anomalyco/blood | score=8430 | https://github.com/anomalyco/blood
+- stablyai/orca | score=7461 | https://github.com/stablyai/orca
+- ccch1mneyyy/dsh-Go | score=7163 | https://github.com/ccch1mneyyy/dsh-Go
+- Warnings:
+- warning: none

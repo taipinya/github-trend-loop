@@ -1,169 +1,167 @@
 # GitHub 趋势项目观察
 
-本次 Top 3 都指向同一个方向：把“编码 Agent / 桌面 Agent”从单次对话变成可编排、可远程、可语音驱动的运行时。三个项目分别代表三种切入角度——多 Agent 舰队编排（orca）、移动端 Agent 客户端（dsh-Go）、语音+屏幕的桌面操作 Agent（freefall）。它们的技术栈差异很大（TypeScript / Dart+Flutter / Python+Swift），但都在解决“Agent 如何持续运行、如何被调度、如何接触真实环境”这一组工程问题，对课程设计和个人项目的启发点很集中。
+本次为 baseline 运行，没有 3 天增量数据，下一次运行才会有 delta；下文中的 `delta_stars`、`delta_forks`、`delta_subscribers` 字段均来自输入数据，但无法与上一轮对比，因此趋势判断主要依据绝对规模、topic 分布和 README 结构。
 
-需要说明：本次运行没有 3 天增量数据，下一次运行才有 delta；下文所有 stars/forks/subscribers 均为累计值，`delta_*` 字段在本次数据中不可用，因此“为什么值得关注”部分不引用增量数字，只基于累计规模、topic、最近 push 时间和 README 结构做判断。
+## 本次结论
+
+三个项目分别代表三条不同的技术路线：`anomalyco/blood` 是系统编程语言与编译器方向，`stablyai/orca` 是多 Agent 编排与运行时方向，`ccch1mneyyy/dsh-Go` 是移动端 Agent 客户端方向。三者共同点是都在“让 Agent 或语言工具链更贴近开发者日常工作流”，但工程成熟度差异很大：Blood 明确处于 pre-alpha，Orca 和 dsh-Go 则更像产品化客户端，open issues 数量都很高，说明社区活跃但维护压力也大。
 
 ## 报告重点
 
-- 三个项目的 open_issues 都很大（orca 14223、dsh-Go 2082、freefall 2512），说明它们处在高速迭代、社区反馈密集的阶段，也意味着文档与实现可能不同步。
-- 许可证差异明显：orca 与 freefall 为 MIT，dsh-Go 为 AGPL-3.0。后者对二次分发和商业封装有实质约束，做课程项目或个人产品时要先看清。
-- 三个项目都强调“多模型/多 Agent 兼容”，而不是绑定单一厂商，这是当前 Agent 工具链的一个明显趋势。
+- 语言与编译器类项目：关注类型系统、所有权检查、编译管线设计，适合做课程设计或实验性项目。
+- Agent 编排类项目：关注多 Agent 调度、终端集成、worktree 隔离、远程运行时，适合研究型工程实践。
+- 移动端 Agent 客户端：关注跨平台 UI、远程控制、插件机制，适合个人开发者做工具链实验。
 
 ## Top 3 项目
 
-### 1. stablyai/orca
+### 1. anomalyco/blood
+
+- URL：https://github.com/anomalyco/blood
+
+#### 项目简介
+
+Blood 是一个用 C 实现的编程语言项目，定位是“构建任何东西的极快语言”。从 topic 中的 `compiler`、`programming-language`、`refinement-types` 看，它属于系统编程语言与编译器领域，可能涉及精化类型（refinement types）、所有权检查等语言设计机制。它完成的任务是提供一套语言前端、类型检查和编译工具链，让开发者用新语言编写程序。README 中明确标注为 early pre-alpha，说明语言语义和工具链仍在快速变化。
+
+#### 为什么值得关注
+
+- stars 达到 17734，forks 730，说明语言类项目也能获得较高关注；但 subscribers 只有 97，说明深度跟踪者相对少，更多是围观和尝鲜。
+- topic 中的 `refinement-types` 是亮点：精化类型在学术语言和工业语言中都属于较前沿的方向，适合作为类型系统课程设计或研究复现的切入点。
+- 最近 push 时间为 2026-12-28，说明项目仍在活跃开发。
+- open_issues 高达 3577，结合 pre-alpha 警告，说明项目处于高讨论、高变更阶段，issue 本身也是理解语言设计取舍的资料。
+- MIT 许可证对学习和二次实验比较友好。
+
+#### README 摘要
+
+中文说明：README 采用居中 logo 加标语的结构，提供官网、入门、指南和示例链接，并有多语言版本（英文、简体中文、繁体中文）。正文包含一个演示视频或动图链接，以及醒目的 WARNING 区块，说明项目处于 early pre-alpha、1.0 前不保证向后兼容，并指出所有权检查器存在已知缺口，密码学相关部分也有说明。
+
+摘要线索：
+- “A stupidly fast language for building anything.”
+- “Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.”
+- “The ownership checker has known gaps.”
+- 提供 `docs/guide/README.md` 和 `examples/README.md` 作为深入入口。
+
+#### 具体怎么用
+
+建议从 `docs/guide` 和 `examples` 入手，先看示例程序如何体现语言语法和类型标注，再对照编译器源码理解词法、语法、类型检查到代码生成的管线。重点可以放在精化类型和所有权检查的实现方式上：看类型检查器如何表达约束、如何处理已知缺口。也可以把 issue 列表当作语言设计讨论的索引，挑选与类型系统、错误信息、编译器架构相关的 issue 阅读。由于项目是 pre-alpha，不建议把它当作稳定工具链来依赖，更适合作为阅读和实验对象。
+
+#### 适合谁关注
+
+适合对编程语言、编译器、类型系统感兴趣的学生和研究者；适合想做“小型语言实现”“类型检查器实验”“所有权模型对比”课程设计的人；也适合想了解 C 语言实现编译器工程结构的开发者。
+
+#### 应用场景示例
+
+- 编译原理课程设计：参考 Blood 的编译器目录结构，实现一个带精化类型检查的迷你语言。
+- 类型系统研究实验：对比精化类型与普通类型标注在错误检测上的差异，复现 README 中提到的所有权检查思路。
+- 开发者工具链实验：研究语言服务器或错误信息生成如何与编译器前端对接。
+- 教学示例库：把 `examples` 中的程序改造成课堂练习，观察语言特性如何影响程序表达。
+
+#### 风险或局限
+
+- 项目自述为 early pre-alpha，1.0 前不保证兼容，语言语义和工具链可能频繁变化。
+- 所有权检查器存在已知缺口，不能把其安全性结论直接用于生产。
+- open issues 数量很大，issue 质量参差不齐，阅读成本较高。
+- 用 C 实现编译器意味着构建和调试门槛不低，依赖环境和平台差异需要自行确认。
+- README 摘要信息有限，具体支持哪些平台、性能数据如何，需要进一步查看文档和源码。
+
+### 2. stablyai/orca
 
 - URL：https://github.com/stablyai/orca
 
 #### 项目简介
 
-orca 属于 AI Agent 编排与运行时领域，核心任务是让用户用自己的订阅（README 描述中举例 Claude Code、Grok、Codex 等）同时驱动“一支机器人舰队”，并提供桌面端、移动端和远程运行时三种入口。从 TypeScript 语言和 topics 中的 `agent-ide`、`orchestration`、`swarm`、`worktrees`、`terminal`、`runtime` 看，它更像是一个把多个编码 Agent 进程组织起来的控制层：可能通过终端会话、git worktree 隔离和任务调度来并行管理多个 Agent，而不是自己训练模型。它完成的任务是“多 Agent 并发执行 + 跨端控制 + 远程运行”。
+Orca 是一个 TypeScript 实现的 Agent 编排与运行时项目，定位是让用户用自己的订阅运行一队 bot，例如 Claude Code、Grok、Codex 等，并提供桌面端、移动端和远程运行时。从 topic 中的 `agent-ide`、`orchestration`、`swarm`、`worktrees`、`terminal` 看，它属于 AI Agent 编排与开发环境领域，可能涉及多 Agent 调度、终端集成、git worktree 隔离和远程执行。它完成的任务是把多个编码 Agent 组织成可管理的“舰队”，让开发者在统一界面里调度和观察。
 
 #### 为什么值得关注
 
-- 累计 212037 stars、13776 forks，是三个项目里规模最大的，说明“Agent 编排”这个抽象已经被大量开发者认可。
-- topics 覆盖面很广：既有 `claude-code`、`codex`、`opencode` 这类具体 Agent，也有 `swarm`、`orchestration`、`worktrees` 这类编排原语，还有 `mobile-app`、`terminal`、`ghostty` 这类交互载体。这个组合本身就是在告诉你：多 Agent 系统的难点不在模型调用，而在进程隔离、会话管理和跨端状态同步。
-- 最近 push 时间为 2026-12-25，属于活跃维护状态；MIT 许可证对学习和二次开发友好。
-- 14223 个 open issues 是双刃剑：一方面说明用户量大、问题暴露充分，另一方面说明当前版本可能仍有大量未收敛的边界情况，读 issue 列表本身就是很好的“真实工程问题”素材。
+- stars 达到 218478，forks 14261，是三个项目中规模最大的，说明 Agent 编排方向关注度极高。
+- topic 覆盖 `claude-code`、`codex`、`opencode`、`worktrees`、`terminal`、`mobile-app` 等，信息密度高，能看出项目试图打通“多 Agent + 终端 + 移动端 + 远程运行时”的完整链路。
+- subscribers 240，相对 stars 偏低，说明大量关注可能是短期热度，深度用户比例需要观察。
+- open_issues 14575，数量很大，说明功能诉求和缺陷讨论都很活跃，也意味着维护压力大。
+- MIT 许可证，对学习和二次开发较友好。
 
 #### README 摘要
 
-中文说明：从摘要片段看，README 采用典型的“居中 logo + 徽章 + 项目名”结构，包含 GitHub stars 徽章、release 下载量徽章、MIT 许可证徽章和 Discord 社区入口。这类结构通常意味着 README 会先给产品定位和下载入口，再展开功能说明、平台支持和社区链接。摘要被截断，无法确认是否包含架构图或配置说明。
+中文说明：README 以居中标题和图标开头，包含 stars、下载量、许可证、Discord 等徽章，整体是产品化 README 结构。摘要中能看到官网链接、发布页链接和社区入口，说明文档重点在介绍产品能力、下载方式和社区支持，而不是底层实现细节。
 
 摘要线索：
-- 标题区有 `Orca` 名称和 `resources/build/icon.png` 图标。
-- 徽章包含 stars、`Total downloads across all releases`、`License: MIT`。
-- 有 Discord 邀请链接，说明社区支持是项目的一部分。
-- 摘要中未出现安装命令或 API 细节，因此不能推断具体使用方式。
+- “Orca lets you run a fleet of bots with your own subscription.”
+- 支持 Claude Code、Grok、Agy、Codex 等 Agent。
+- 提供 desktop、mobile 和 remote runtime。
+- README 包含下载量徽章和 Discord 社区入口。
 
 #### 具体怎么用
 
-建议从三个层面理解，而不是先跑起来：
-
-1. **编排层**：关注 `orchestration`、`swarm` 相关代码，看它如何把“一个任务”拆成多个 Agent 会话，以及如何汇总结果。这是最值得借鉴的设计。
-2. **隔离层**：topics 里的 `worktrees` 提示它可能用 git worktree 为每个 Agent 提供独立工作目录，避免并发写冲突。可以对照自己的课程项目，思考“多 Agent 共享一个仓库”时的冲突治理。
-3. **运行时与入口**：`runtime`、`terminal`、`mobile-app` 说明它把执行环境和交互界面解耦。可以顺着“桌面端如何连到远程 runtime”这条数据流，理解远程 Agent 的会话保持与断线重连问题。
+建议从架构和运行时两条线理解：先看它如何抽象不同 Agent（Claude Code、Codex 等）的调用接口，再看调度层如何分配任务、管理会话和隔离工作区。`worktrees` 这个 topic 提示可以重点研究它如何用 git worktree 隔离多个 Agent 的代码修改，避免互相污染。终端集成和远程运行时是另一条线，可以看它如何把本地终端会话暴露给移动端或远程端。README 偏产品介绍，深入理解需要结合源码目录、issue 讨论和发布说明。
 
 #### 适合谁关注
 
-适合对多 Agent 系统、任务调度、终端工具链感兴趣的学生和个人开发者；也适合想做“本地多 Agent 协作”课程设计的人，把它当作编排层的参考实现来读，而不是当作成品工具来用。
+适合对 AI Agent 工程化、多 Agent 调度、开发工具链感兴趣的学生和工程实践者；适合想做“Agent 编排实验”“终端 Agent 管理器”“远程开发环境”个人项目的人；也适合研究人机协作界面和任务调度的同学。
 
 #### 应用场景示例
 
-- 研发平台里的批量代码迁移：把“升级依赖版本”拆成多个子任务，分发给不同 Agent 并行处理不同模块，再由编排层汇总冲突。
-- 代码审查流水线：多个 Agent 分别负责风格检查、安全扫描、测试补全，结果汇总到同一个审查视图。
-- 多仓库巡检：对一组微服务仓库并行执行“依赖过期检查 + 构建验证”，用 worktree 隔离避免互相污染。
-- 远程开发环境：开发者在移动端发起任务，实际执行发生在远程 runtime，适合出差或通勤时触发长任务。
+- 研发平台中的多 Agent 代码审查：让不同 Agent 分别负责静态检查、测试生成和变更摘要，由编排层汇总结果。
+- 企业内部的编码助手调度：在统一终端里管理多个订阅型 Agent，按任务类型路由到不同模型。
+- 远程开发与移动值守：开发者用手机查看和干预运行在远程机器上的 Agent 任务。
+- 多分支并行实验：用 worktree 隔离不同 Agent 的修改，比较多个方案后再合并。
+- 自动化运维脚本编排：把重复性终端任务交给 Agent 舰队执行，并保留会话记录。
 
 #### 风险或局限
 
-- 14223 个 open issues 表明项目处于高噪声阶段，文档与实现可能不一致，直接照搬设计有踩坑风险。
-- 依赖用户自有订阅和多厂商 Agent，意味着外部 CLI 行为变化会直接影响项目稳定性，集成成本不低。
-- 摘要信息有限，无法确认其调度策略、失败重试和资源限制机制，这些恰恰是生产可用性的关键。
-- 虽然 MIT 许可证宽松，但“用自己的订阅跑舰队”涉及各厂商服务条款，实际使用前需要自行确认合规边界。
+- 项目规模大、open issues 多，源码阅读和问题定位成本较高。
+- 依赖多个第三方 Agent 和订阅服务，接口变化可能影响可用性。
+- README 摘要偏产品宣传，底层架构、安全边界和权限模型需要进一步核实。
+- 多 Agent 编排涉及凭证管理和远程执行，生产使用前需要评估安全风险。
+- stars 与 subscribers 比例悬殊，热度是否可持续需要后续 delta 数据观察。
 
-### 2. ccch1mneyyy/dsh-Go
+### 3. ccch1mneyyy/dsh-Go
 
 - URL：https://github.com/ccch1mneyyy/dsh-Go
 
 #### 项目简介
 
-dsh-Go 属于移动端 AI Agent 客户端领域，描述明确说它是“把 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 装进口袋”，既能在手机本机运行，也能遥控电脑。语言是 Dart，topics 包含 `flutter`、`android-app`、`android`、`coding-agent`、`dsh-plugin`、`dsh-tui`，从这些信息看，它更可能是用 Flutter 构建的跨平台客户端，通过插件/TUI 适配层对接不同编码 Agent，并支持“本机执行”和“远程控制”两种模式。它完成的任务是给编码 Agent 提供一个移动端入口和远程会话通道。
+dsh-Go 是一个用 Dart/Flutter 实现的移动端 Agent 客户端，定位是把 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 装进口袋，支持手机本机运行，也能遥控电脑。从 topic 中的 `android-app`、`flutter`、`dsh-plugin`、`coding-agent` 看，它属于移动端 AI Agent 客户端与远程控制领域，可能涉及跨平台 UI、Agent 会话管理、插件机制和远程连接。它完成的任务是让开发者在移动设备上查看、触发和控制编码 Agent 任务。
 
 #### 为什么值得关注
 
-- 累计 76044 stars、3142 forks，在移动端 Agent 客户端这个细分方向里规模突出。
-- README 摘要显示它提供多语言版本（English、简体中文、日本語、Русский、한국어、Español），并单独列出 `docs/guide/README.md` 用户指南和 `docs/architecture.md` 架构文档。对学习者来说，这种“文档分层”的项目比只有一段安装说明的项目更有研究价值。
-- topics 里的 `dsh-plugin`、`dsh-tui` 暗示存在插件机制和终端界面适配，这是理解“如何用一套客户端兼容多个 Agent”的关键线索。
-- 最近 push 为 2026-12-24，维护活跃；但 AGPL-3.0 许可证需要特别注意。
+- stars 82509，forks 3431，说明“移动端 Agent 客户端”这个方向有很强的用户需求。
+- topic 中包含 `dsh-plugin`、`dsh-tui`，暗示项目不只是客户端，还可能提供插件和终端界面扩展，值得研究其扩展机制。
+- 支持 Android、iOS、HarmonyOS、Windows、macOS、Linux 多平台，跨平台架构是重要看点。
+- subscribers 157，delta_subscribers 15，说明有一批持续关注者，但相对 stars 仍然偏少。
+- AGPL-3.0 许可证需要特别注意：如果基于它做二次开发或提供服务，需要理解 AGPL 的传染性条款。
 
 #### README 摘要
 
-中文说明：README 开头是多语言切换栏，随后是深色/浅色两套 hero 图，再往下是项目定位句“Your AI agents, in your pocket”，并列出支持平台（Android、iOS、HarmonyOS、Windows、macOS、Linux）以及用户指南和架构文档链接。整体结构偏向“产品介绍 + 文档导航”，适合先读文档再读代码。
+中文说明：README 顶部有多语言切换（英文、简体中文、日文、俄文、韩文、西班牙文），使用 hero 图展示产品定位，正文说明这是 DeepSeek Harness 及其他编码 Agent 的社区客户端，支持 Android、iOS、HarmonyOS、Windows、macOS、Linux，并提供用户指南和架构文档链接。
 
 摘要线索：
-- 多语言 README 文件并列，说明社区国际化程度较高。
-- 明确标注是 DeepSeek Harness 及其他编码 Agent 的“community client”，即社区客户端，不是官方实现。
-- 提供 `docs/architecture.md`，这是理解其插件与远程控制机制的最佳入口。
-- 摘要未包含具体协议或 API 说明，不能推断远程控制的实现细节。
+- “Your AI agents, in your pocket.”
+- “A community client for DeepSeek Harness and other coding agents.”
+- 提供 `docs/guide/README.md` 和 `docs/architecture.md`。
+- 多语言 README 说明社区国际化程度较高。
 
 #### 具体怎么用
 
-1. **先读架构文档**：`docs/architecture.md` 应该会解释客户端、插件、Agent 进程之间的边界。重点看“本机运行”和“遥控电脑”两条路径如何复用同一套抽象。
-2. **看插件适配层**：`dsh-plugin`、`dsh-tui` 相关目录是理解“如何兼容多个 Agent”的核心，可以对比不同 Agent 的适配差异，思考抽象是否合理。
-3. **看跨平台层**：Flutter 项目通常有平台通道代码，关注它如何处理文件系统、进程启动、网络连接这些平台差异较大的能力。
-4. **读用户指南**：`docs/guide/README.md` 能帮你理解产品预期的工作流，再回头对照代码验证。
+建议先读 `docs/architecture.md`，理解客户端如何组织 Agent 会话、如何与远程运行时通信、插件机制如何挂载。然后看 `dsh-plugin` 和 `dsh-tui` 相关代码或文档，理解扩展点设计。Flutter 跨平台部分是另一条线：可以研究它如何抽象平台差异、如何处理移动端后台运行和连接保持。用户指南适合了解功能边界，架构文档适合理解数据流。由于是社区客户端，建议同时关注 issue 中关于连接稳定性、权限和兼容性的讨论。
 
 #### 适合谁关注
 
-适合对移动端开发、跨平台框架、Agent 客户端设计感兴趣的学生；也适合想做“手机遥控本地开发机”这类个人项目的人，把它当作协议设计和插件架构的参考。
+适合想做移动端开发工具、远程控制客户端、Agent 插件系统的学生和个人开发者；适合对 Flutter 跨平台架构、移动端后台任务、远程会话管理感兴趣的人；也适合研究 Agent 客户端交互设计的同学。
 
 #### 应用场景示例
 
-- 移动端代码助手：在通勤路上用手机对仓库发起“解释这个函数”或“补一个测试”的请求，结果回传到桌面端继续处理。
-- 远程运维触发：值班时用手机触发电脑上的 Agent 执行日志排查脚本，避免必须打开笔记本。
-- 多 Agent 统一入口：团队里有人用 Claude Code、有人用 Codex，通过一个客户端统一发起任务，降低工具切换成本。
-- 教学演示：在课堂上用手机端展示 Agent 执行过程，比投影终端更直观。
+- 移动值守与任务触发：开发者在地铁上用手机查看电脑上 Agent 的运行状态并追加指令。
+- 现场运维辅助：运维人员在机房用手机连接远程 Agent，查询日志或触发诊断脚本。
+- 代码评审随身化：在移动端查看 Agent 生成的变更摘要和测试结果，做初步筛选。
+- 插件化工具实验：基于 `dsh-plugin` 机制开发自定义 Agent 工具或快捷命令。
+- 多端协同开发：在桌面端启动长任务，在移动端接收进度和异常提醒。
 
 #### 风险或局限
 
-- AGPL-3.0 是强 copyleft 许可证，如果基于它做二次开发并对外提供服务，需要仔细评估开源义务，不适合直接闭源商用。
-- 作为“community client”，它依赖上游 Agent 的接口稳定性，上游变更可能导致适配层失效。
-- 2082 个 open issues 说明问题反馈量大，移动端与远程控制的边界情况可能较多。
-- 摘要未说明远程控制的安全模型（认证、加密、权限），这是实际使用前必须自行核实的关键点。
-
-### 3. walidboulanouar/freefall
-
-- URL：https://github.com/walidboulanouar/freefall
-
-#### 项目简介
-
-freefall 属于语音+屏幕的桌面操作 Agent 领域，描述称其为“OpenAI Skydive 的开源替代”，核心是“说话，它就点击”，面向 macOS，并声称兼容任意模型。语言标注为 Python，topics 同时包含 `swift`、`swiftui`、`computer-use`、`screen-agent`、`voice-assistant`、`mcp`、`linux`、`windows`。从这些信息看，它可能采用 Python 做 Agent 逻辑与模型接入，用 Swift/SwiftUI 做 macOS 原生壳，通过屏幕截图理解界面、通过语音输入接收指令，再执行点击/输入等操作。它完成的任务是把自然语言指令转化为桌面 GUI 操作。
-
-#### 为什么值得关注
-
-- 累计 43066 stars、7183 forks，fork 数相对 stars 比例较高，说明有不少人想改它或基于它做实验。
-- topics 里的 `computer-use`、`screen-agent`、`mcp` 指向当前很热的方向：让模型直接操作图形界面，并通过 MCP 这类协议接入工具。这是理解“Agent 如何接触真实环境”的好样本。
-- 最近 push 为 2026-12-25，MIT 许可证，学习门槛相对低。
-- README 摘要显示有 CI 徽章和 release 徽章，说明项目有基本的工程化流程，不只是脚本堆砌。
-
-#### README 摘要
-
-中文说明：README 以居中 logo（深色/浅色两套）开头，随后是 CI on main 徽章和 latest release 徽章，再往下是项目定位描述。结构上属于“产品型 README”：先展示形象和构建状态，再说明能力与平台。摘要被截断，无法确认是否包含权限说明或模型配置细节。
-
-摘要线索：
-- 有 GitHub Actions CI 徽章，说明存在自动化测试或构建流程。
-- 有 release 徽章，说明以版本化方式发布。
-- 描述中强调“works with any model”，暗示模型接入层做了抽象。
-- 摘要未给出具体权限申请或安全机制说明，这部分需要到仓库文档中自行确认。
-
-#### 具体怎么用
-
-1. **看感知层**：`screen-agent` 相关代码应负责屏幕捕获与界面理解。重点理解它如何把截图转成模型可用的输入，以及如何定位可点击元素。
-2. **看语音层**：`voice-assistant` 相关部分处理语音转指令，关注它如何做唤醒、转写和指令解析。
-3. **看执行层**：`computer-use` 相关代码负责把模型输出转成鼠标键盘动作。这里最值得研究的是“动作空间设计”和失败恢复。
-4. **看协议接入**：`mcp` topic 提示它可能通过 MCP 暴露或消费工具，可以顺着这条线理解 Agent 与外部工具的标准化对接。
-5. **看平台壳**：Swift/SwiftUI 部分负责 macOS 原生交互与权限，Python 部分负责逻辑，二者边界是跨语言项目的典型设计问题。
-
-#### 适合谁关注
-
-适合对多模态 Agent、GUI 自动化、语音交互感兴趣的学生；也适合想做“用自然语言操作本地软件”课程设计的人，把它当作感知-决策-执行闭环的参考实现。
-
-#### 应用场景示例
-
-- 客服质检辅助：坐席说一句“把这条工单标记为已解决并附上模板回复”，Agent 在业务系统界面上完成点击和填写。
-- 工厂巡检记录：巡检人员语音口述异常，Agent 在本地巡检软件中定位对应设备条目并录入描述。
-- 研发平台操作：开发者用语音触发“打开构建页面、重跑失败任务、复制日志链接”这类固定 GUI 流程。
-- 无障碍辅助：为行动不便用户提供语音驱动的桌面操作入口。
-
-#### 风险或局限
-
-- 桌面 GUI 自动化对界面变化极其敏感，按钮位置或文案一变就可能失败，生产环境需要额外的定位与重试策略。
-- 语音+屏幕意味着持续采集屏幕内容和麦克风数据，隐私与权限管理是绕不开的问题；摘要未说明其数据是否上传、如何存储。
-- 描述主打 macOS，topics 虽含 `linux`、`windows`，但跨平台成熟度无法从摘要判断，不能假定三端同等可用。
-- 2512 个 open issues 说明边界情况多；MIT 许可证虽宽松，但“任意模型”接入涉及各模型服务条款，需自行确认。
-- 摘要信息不足以判断其动作执行是否有确认机制，误操作风险需要读者自行在代码中核实。
+- AGPL-3.0 许可证对商业二次开发和网络服务有较强约束，使用前需要确认合规边界。
+- 作为社区客户端，与上游 Agent 工具的兼容性可能随上游变化而波动。
+- 移动端远程控制涉及凭证存储、网络连接和安全边界，生产使用需要额外评估。
+- open issues 2200，功能诉求多，部分平台（如 HarmonyOS）的支持成熟度需要自行验证。
+- README 摘要信息有限，具体支持哪些 Agent 版本、远程协议细节需要查看架构文档和源码。
 
 ## 数据限制说明
 

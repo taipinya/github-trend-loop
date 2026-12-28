@@ -1,7 +1,52 @@
 {
-  "run_at": "2026-12-25T08:13:58Z",
+  "run_at": "2026-12-28T08:55:00Z",
   "baseline": false,
   "repos": [
+    {
+      "full_name": "anomalyco/blood",
+      "html_url": "https://github.com/anomalyco/blood",
+      "description": "A stupidly fast language for building anything.",
+      "homepage": "https://blood-lang.org",
+      "language": "C",
+      "topics": [
+        "blood",
+        "cli",
+        "compiler",
+        "programming-language",
+        "refinement-types"
+      ],
+      "stars": 17734,
+      "forks": 730,
+      "subscribers": 97,
+      "open_issues": 3577,
+      "created_at": "2026-12-12T01:26:58Z",
+      "updated_at": "2026-12-28T08:54:41Z",
+      "pushed_at": "2026-12-28T08:54:04Z",
+      "archived": false,
+      "disabled": false,
+      "fork": false,
+      "license": "MIT",
+      "sources": [
+        "search:created:>2026-11-28 stars:>50"
+      ],
+      "readme_summary": "<div align=\"center\"> <img src=\"docs/assets/blood.svg\" alt=\"Blood\" width=\"320\"> **A stupidly fast language for building anything.** [Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](docs/guide/README.md) · [Examples](examples/README.md) </div> <p align=\"center\"> <a href=\"README.md\">English</a> | <a href=\"README.zh.md\">简体中文</a> | <a href=\"README.zht.md\">繁體中文</a> </p> https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681 > [!WARNING] > **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.** > The ownership checker has [known gaps](.github/SECURITY.md#what-blood-does-and-doesnt-protect). The cryptography an…",
+      "readme_length": 9930,
+      "delta_stars": 7531,
+      "delta_subscribers": 22,
+      "delta_forks": 377,
+      "score_parts": {
+        "delta_stars": 7531,
+        "delta_subscribers_weighted": 110,
+        "delta_forks_weighted": 754,
+        "recent_push_bonus": 20,
+        "readme_bonus": 15,
+        "topic_bonus": 0,
+        "awesome_penalty": 0,
+        "stale_penalty": 0,
+        "baseline_star_hint": 0
+      },
+      "trend_score": 8430
+    },
     {
       "full_name": "stablyai/orca",
       "html_url": "https://github.com/stablyai/orca",
@@ -30,30 +75,29 @@
         "worktrees",
         "yc-backed"
       ],
-      "stars": 212037,
-      "forks": 13776,
-      "subscribers": 237,
-      "open_issues": 14223,
+      "stars": 218478,
+      "forks": 14261,
+      "subscribers": 240,
+      "open_issues": 14575,
       "created_at": "2026-03-17T03:28:57Z",
-      "updated_at": "2026-12-25T08:13:59Z",
-      "pushed_at": "2026-12-25T08:13:58Z",
+      "updated_at": "2026-12-28T08:55:43Z",
+      "pushed_at": "2026-12-28T08:54:22Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "trending:daily",
-        "search:pushed:>2026-12-11 stars:>200"
+        "search:pushed:>2026-12-14 stars:>200"
       ],
       "readme_summary": "<h1 align=\"center\"> <a href=\"https://orca.dev\"><img src=\"resources/build/icon.png\" alt=\"Orca\" width=\"64\" valign=\"middle\" /></a> Orca </h1> <p align=\"center\"> <a href=\"https://github.com/stablyai/orca\"><img src=\"https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C\" alt=\"GitHub stars\" /></a> <a href=\"https://github.com/stablyai/orca/releases\"><img src=\"docs/assets/readme-downloads.svg\" alt=\"Total downloads across all releases\" /></a> <img src=\"https://img.shields.io/badge/license-MIT-08C?style=flat\" alt=\"License: MIT\" /> <a href=\"https://discord.gg/fzjDKHxv8Q\"><img src=\"https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white\" alt=\"Joi…",
       "readme_length": 12000,
-      "delta_stars": 8730,
-      "delta_subscribers": 14,
-      "delta_forks": 585,
+      "delta_stars": 6441,
+      "delta_subscribers": 3,
+      "delta_forks": 485,
       "score_parts": {
-        "delta_stars": 8730,
-        "delta_subscribers_weighted": 70,
-        "delta_forks_weighted": 1170,
+        "delta_stars": 6441,
+        "delta_subscribers_weighted": 15,
+        "delta_forks_weighted": 970,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -61,7 +105,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 10005
+      "trend_score": 7461
     },
     {
       "full_name": "ccch1mneyyy/dsh-Go",
@@ -82,29 +126,29 @@
         "flutter",
         "llm"
       ],
-      "stars": 76044,
-      "forks": 3142,
-      "subscribers": 142,
-      "open_issues": 2082,
+      "stars": 82509,
+      "forks": 3431,
+      "subscribers": 157,
+      "open_issues": 2200,
       "created_at": "2026-10-25T08:09:52Z",
-      "updated_at": "2026-12-25T08:14:08Z",
-      "pushed_at": "2026-12-24T19:10:15Z",
+      "updated_at": "2026-12-28T08:54:38Z",
+      "pushed_at": "2026-12-28T08:03:07Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "AGPL-3.0",
       "sources": [
-        "search:topic:ai-agent stars:>50 pushed:>2026-11-25"
+        "search:topic:ai-agent stars:>50 pushed:>2026-11-28"
       ],
       "readme_summary": "<p align=\"center\"> <b>English</b> · <a href=\"README.zh.md\">简体中文</a> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.ru.md\">Русский</a> · <a href=\"README.ko.md\">한국어</a> · <a href=\"README.es.md\">Español</a> </p> <p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/hero-en-dark.webp\"> <img src=\"docs/assets/hero-en-light.webp\" alt=\"DSH Go: Your AI agents, in your pocket\" width=\"100%\"> </picture> </p> <p align=\"center\"> A community client for DeepSeek Harness and other coding agents, on <b>Android · iOS · HarmonyOS · Windows · macOS · Linux</b> (<a href=\"docs/guide/README.md\">user guide</a> · <a href=\"docs/architecture.md\">architecture</a>). </p> <p al…",
       "readme_length": 12000,
-      "delta_stars": 6619,
-      "delta_subscribers": 5,
-      "delta_forks": 520,
+      "delta_stars": 6465,
+      "delta_subscribers": 15,
+      "delta_forks": 289,
       "score_parts": {
-        "delta_stars": 6619,
-        "delta_subscribers_weighted": 25,
-        "delta_forks_weighted": 1040,
+        "delta_stars": 6465,
+        "delta_subscribers_weighted": 75,
+        "delta_forks_weighted": 578,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 10,
@@ -112,66 +156,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 7729
-    },
-    {
-      "full_name": "walidboulanouar/freefall",
-      "html_url": "https://github.com/walidboulanouar/freefall",
-      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "homepage": "freefall.run",
-      "language": "Python",
-      "topics": [
-        "ai-agent",
-        "claude",
-        "computer-use",
-        "desktop-agent",
-        "gemini",
-        "linux",
-        "llm",
-        "macos",
-        "mcp",
-        "open-source",
-        "openai",
-        "screen-agent",
-        "skydive-alternative",
-        "swift",
-        "swiftui",
-        "voice-assistant",
-        "voice-control",
-        "windows"
-      ],
-      "stars": 43066,
-      "forks": 7183,
-      "subscribers": 160,
-      "open_issues": 2512,
-      "created_at": "2026-12-15T00:03:35Z",
-      "updated_at": "2026-12-25T08:13:31Z",
-      "pushed_at": "2026-12-25T08:11:45Z",
-      "archived": false,
-      "disabled": false,
-      "fork": false,
-      "license": "MIT",
-      "sources": [
-        "search:created:>2026-11-25 stars:>50",
-        "search:topic:ai-agent stars:>50 pushed:>2026-11-25"
-      ],
-      "readme_summary": "<h1 align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/freefall-logo-dark.png\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/freefall-logo-light.png\"> <img src=\"assets/freefall-logo-light.png\" alt=\"Freefall\" width=\"320\"> </picture> </h1> <p align=\"center\"> <a href=\"https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush\"><img src=\"https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push\" alt=\"CI on main\"></a> <a href=\"https://github.com/walidboulanouar/freefall/releases/latest\"><img src=\"https://img.shields.io/github/v/release/walidboulanouar/free…",
-      "readme_length": 12000,
-      "delta_stars": 3966,
-      "delta_subscribers": 19,
-      "delta_forks": 614,
-      "score_parts": {
-        "delta_stars": 3966,
-        "delta_subscribers_weighted": 95,
-        "delta_forks_weighted": 1228,
-        "recent_push_bonus": 20,
-        "readme_bonus": 15,
-        "topic_bonus": 15,
-        "awesome_penalty": 0,
-        "stale_penalty": 0,
-        "baseline_star_hint": 0
-      },
-      "trend_score": 5339
+      "trend_score": 7163
     }
   ]
 }
