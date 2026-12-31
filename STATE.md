@@ -1,12 +1,12 @@
 # STATE
 
-- Last run: 2026-12-28T08:55:00Z
+- Last run: 2026-12-31T08:41:02Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-12-28T085500Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-12-28T085500Z.json
-- Candidate count after merge: 310
-- Detailed repo count: 310
+- Latest archived report path: reports/2026-12-31T084102Z-github-trends.md
+- Latest snapshot path: data/snapshots/2026-12-31T084102Z.json
+- Candidate count after merge: 306
+- Detailed repo count: 305
 - LLM provider: deepseek
 - Current limitations:
   - Trending HTML parsing may fail if GitHub changes page markup.
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - anomalyco/blood (https://github.com/anomalyco/blood) score=8430
-  - stablyai/orca (https://github.com/stablyai/orca) score=7461
-  - ccch1mneyyy/dsh-Go (https://github.com/ccch1mneyyy/dsh-Go) score=7163
+  - anomalyco/blood (https://github.com/anomalyco/blood) score=14263
+  - stablyai/orca (https://github.com/stablyai/orca) score=9999
+  - 0x0funky/agent-sprite-forge (https://github.com/0x0funky/agent-sprite-forge) score=6419
 - Warnings:
   - none
 - Next run notes:

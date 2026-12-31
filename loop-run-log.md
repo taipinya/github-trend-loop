@@ -1126,3 +1126,20 @@
 - ccch1mneyyy/dsh-Go | score=7163 | https://github.com/ccch1mneyyy/dsh-Go
 - Warnings:
 - warning: none
+
+## 2026-12-31T08:41:02Z
+
+- Candidate count after merge: 306
+- Detailed repo count: 305
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2026-12-31T084102Z-github-trends.md
+- Snapshot path: data/snapshots/2026-12-31T084102Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- anomalyco/blood | score=14263 | https://github.com/anomalyco/blood
+- stablyai/orca | score=9999 | https://github.com/stablyai/orca
+- 0x0funky/agent-sprite-forge | score=6419 | https://github.com/0x0funky/agent-sprite-forge
+- Warnings:
+- warning: none

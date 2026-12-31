@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-28T08:55:00Z",
+  "run_at": "2026-12-31T08:41:02Z",
   "baseline": false,
   "repos": [
     {
@@ -15,29 +15,29 @@
         "programming-language",
         "refinement-types"
       ],
-      "stars": 17734,
-      "forks": 730,
-      "subscribers": 97,
-      "open_issues": 3577,
+      "stars": 30107,
+      "forks": 1485,
+      "subscribers": 166,
+      "open_issues": 4310,
       "created_at": "2026-12-12T01:26:58Z",
-      "updated_at": "2026-12-28T08:54:41Z",
-      "pushed_at": "2026-12-28T08:54:04Z",
+      "updated_at": "2026-12-31T08:41:19Z",
+      "pushed_at": "2026-12-31T08:38:07Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "search:created:>2026-11-28 stars:>50"
+        "search:created:>2026-12-01 stars:>50"
       ],
-      "readme_summary": "<div align=\"center\"> <img src=\"docs/assets/blood.svg\" alt=\"Blood\" width=\"320\"> **A stupidly fast language for building anything.** [Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](docs/guide/README.md) · [Examples](examples/README.md) </div> <p align=\"center\"> <a href=\"README.md\">English</a> | <a href=\"README.zh.md\">简体中文</a> | <a href=\"README.zht.md\">繁體中文</a> </p> https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681 > [!WARNING] > **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.** > The ownership checker has [known gaps](.github/SECURITY.md#what-blood-does-and-doesnt-protect). The cryptography an…",
-      "readme_length": 9930,
-      "delta_stars": 7531,
-      "delta_subscribers": 22,
-      "delta_forks": 377,
+      "readme_summary": "<div align=\"center\"> <img src=\"docs/assets/blood.svg\" alt=\"Blood\" width=\"320\"> **A stupidly fast language for building anything.** [Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](docs/guide/README.md) · [Examples](examples/README.md) </div> <p align=\"center\"> <a href=\"README.md\">English</a> | <a href=\"README.zh.md\">简体中文</a> | <a href=\"README.zht.md\">繁體中文</a> </p> https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681 > [!WARNING] > **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.** > The ownership checker has [known gaps](.github/SECURITY.md#what-blood-does-and-doesnt-protect). For cryptography an…",
+      "readme_length": 11540,
+      "delta_stars": 12373,
+      "delta_subscribers": 69,
+      "delta_forks": 755,
       "score_parts": {
-        "delta_stars": 7531,
-        "delta_subscribers_weighted": 110,
-        "delta_forks_weighted": 754,
+        "delta_stars": 12373,
+        "delta_subscribers_weighted": 345,
+        "delta_forks_weighted": 1510,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -45,7 +45,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 8430
+      "trend_score": 14263
     },
     {
       "full_name": "stablyai/orca",
@@ -75,29 +75,29 @@
         "worktrees",
         "yc-backed"
       ],
-      "stars": 218478,
-      "forks": 14261,
-      "subscribers": 240,
-      "open_issues": 14575,
+      "stars": 227178,
+      "forks": 14843,
+      "subscribers": 260,
+      "open_issues": 15331,
       "created_at": "2026-03-17T03:28:57Z",
-      "updated_at": "2026-12-28T08:55:43Z",
-      "pushed_at": "2026-12-28T08:54:22Z",
+      "updated_at": "2026-12-31T08:41:35Z",
+      "pushed_at": "2026-12-31T08:41:41Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "search:pushed:>2026-12-14 stars:>200"
+        "search:pushed:>2026-12-17 stars:>200"
       ],
       "readme_summary": "<h1 align=\"center\"> <a href=\"https://orca.dev\"><img src=\"resources/build/icon.png\" alt=\"Orca\" width=\"64\" valign=\"middle\" /></a> Orca </h1> <p align=\"center\"> <a href=\"https://github.com/stablyai/orca\"><img src=\"https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C\" alt=\"GitHub stars\" /></a> <a href=\"https://github.com/stablyai/orca/releases\"><img src=\"docs/assets/readme-downloads.svg\" alt=\"Total downloads across all releases\" /></a> <img src=\"https://img.shields.io/badge/license-MIT-08C?style=flat\" alt=\"License: MIT\" /> <a href=\"https://discord.gg/fzjDKHxv8Q\"><img src=\"https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white\" alt=\"Joi…",
       "readme_length": 12000,
-      "delta_stars": 6441,
-      "delta_subscribers": 3,
-      "delta_forks": 485,
+      "delta_stars": 8700,
+      "delta_subscribers": 20,
+      "delta_forks": 582,
       "score_parts": {
-        "delta_stars": 6441,
-        "delta_subscribers_weighted": 15,
-        "delta_forks_weighted": 970,
+        "delta_stars": 8700,
+        "delta_subscribers_weighted": 100,
+        "delta_forks_weighted": 1164,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -105,58 +105,57 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 7461
+      "trend_score": 9999
     },
     {
-      "full_name": "ccch1mneyyy/dsh-Go",
-      "html_url": "https://github.com/ccch1mneyyy/dsh-Go",
-      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
-      "homepage": "go.chimneys.ai",
-      "language": "Dart",
+      "full_name": "0x0funky/agent-sprite-forge",
+      "html_url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "homepage": "",
+      "language": "Python",
       "topics": [
-        "ai-agent",
-        "android",
-        "android-app",
-        "coding-agent",
-        "deepseek",
-        "deepseek-harness",
-        "dsh",
-        "dsh-plugin",
-        "dsh-tui",
-        "flutter",
-        "llm"
+        "agent-skills",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini",
+        "grok",
+        "grok-build",
+        "pixel-art",
+        "sprite-generator"
       ],
-      "stars": 82509,
-      "forks": 3431,
-      "subscribers": 157,
-      "open_issues": 2200,
-      "created_at": "2026-10-25T08:09:52Z",
-      "updated_at": "2026-12-28T08:54:38Z",
-      "pushed_at": "2026-12-28T08:03:07Z",
+      "stars": 15283,
+      "forks": 1227,
+      "subscribers": 54,
+      "open_issues": 33,
+      "created_at": "2026-04-23T20:52:52Z",
+      "updated_at": "2026-12-31T08:39:16Z",
+      "pushed_at": "2026-12-29T21:19:52Z",
       "archived": false,
       "disabled": false,
       "fork": false,
-      "license": "AGPL-3.0",
+      "license": "MIT",
       "sources": [
-        "search:topic:ai-agent stars:>50 pushed:>2026-11-28"
+        "trending:daily",
+        "trending:weekly"
       ],
-      "readme_summary": "<p align=\"center\"> <b>English</b> · <a href=\"README.zh.md\">简体中文</a> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.ru.md\">Русский</a> · <a href=\"README.ko.md\">한국어</a> · <a href=\"README.es.md\">Español</a> </p> <p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/hero-en-dark.webp\"> <img src=\"docs/assets/hero-en-light.webp\" alt=\"DSH Go: Your AI agents, in your pocket\" width=\"100%\"> </picture> </p> <p align=\"center\"> A community client for DeepSeek Harness and other coding agents, on <b>Android · iOS · HarmonyOS · Windows · macOS · Linux</b> (<a href=\"docs/guide/README.md\">user guide</a> · <a href=\"docs/architecture.md\">architecture</a>). </p> <p al…",
+      "readme_summary": "# Agent Sprite Forge Languages: [English](./README.md) | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Français](./README.fr.md) | [Tiếng Việt](./README.vi.md) <p align=\"center\"> <img src=\"./src/banner.png\" alt=\"Agent Sprite Forge banner\" width=\"900\" /> </p> <p align=\"center\"> <a href=\"https://trendshift.io/repositories/42911?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-42911\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/42911\" alt=\"0x0funky%2Fagent-sprite-forge | Trendshift\" width=\"250\" height=\"55\"/></a> </p> <p align=\"center\"> <strong>Agent s…",
       "readme_length": 12000,
-      "delta_stars": 6465,
-      "delta_subscribers": 15,
-      "delta_forks": 289,
+      "delta_stars": 5543,
+      "delta_subscribers": 25,
+      "delta_forks": 358,
       "score_parts": {
-        "delta_stars": 6465,
-        "delta_subscribers_weighted": 75,
-        "delta_forks_weighted": 578,
+        "delta_stars": 5543,
+        "delta_subscribers_weighted": 125,
+        "delta_forks_weighted": 716,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
-        "topic_bonus": 10,
+        "topic_bonus": 0,
         "awesome_penalty": 0,
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 7163
+      "trend_score": 6419
     }
   ]
 }
