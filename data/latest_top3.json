@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-31T08:41:02Z",
+  "run_at": "2027-01-01T08:57:23Z",
   "baseline": false,
   "repos": [
     {
@@ -15,29 +15,29 @@
         "programming-language",
         "refinement-types"
       ],
-      "stars": 30107,
-      "forks": 1485,
-      "subscribers": 166,
-      "open_issues": 4310,
+      "stars": 33351,
+      "forks": 1706,
+      "subscribers": 190,
+      "open_issues": 3644,
       "created_at": "2026-12-12T01:26:58Z",
-      "updated_at": "2026-12-31T08:41:19Z",
-      "pushed_at": "2026-12-31T08:38:07Z",
+      "updated_at": "2027-01-01T08:57:16Z",
+      "pushed_at": "2027-01-01T08:57:06Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "search:created:>2026-12-01 stars:>50"
+        "search:created:>2026-12-02 stars:>50"
       ],
-      "readme_summary": "<div align=\"center\"> <img src=\"docs/assets/blood.svg\" alt=\"Blood\" width=\"320\"> **A stupidly fast language for building anything.** [Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](docs/guide/README.md) · [Examples](examples/README.md) </div> <p align=\"center\"> <a href=\"README.md\">English</a> | <a href=\"README.zh.md\">简体中文</a> | <a href=\"README.zht.md\">繁體中文</a> </p> https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681 > [!WARNING] > **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.** > The ownership checker has [known gaps](.github/SECURITY.md#what-blood-does-and-doesnt-protect). For cryptography an…",
-      "readme_length": 11540,
-      "delta_stars": 12373,
-      "delta_subscribers": 69,
-      "delta_forks": 755,
+      "readme_summary": "<div align=\"center\"> <img src=\"docs/assets/blood.svg\" alt=\"Blood\" width=\"320\"> **A stupidly fast language for building anything.** [Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](docs/guide/README.md) · [Examples](examples/README.md) </div> <p align=\"center\"> <a href=\"README.md\">English</a> | <a href=\"README.zh.md\">简体中文</a> | <a href=\"README.zht.md\">繁體中文</a> </p> https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681 > [!WARNING] > **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.** > For cryptography and TLS, see [Cryptography and TLS](#cryptography-and-tls). Blood is a general-purpose programming…",
+      "readme_length": 11718,
+      "delta_stars": 3244,
+      "delta_subscribers": 24,
+      "delta_forks": 221,
       "score_parts": {
-        "delta_stars": 12373,
-        "delta_subscribers_weighted": 345,
-        "delta_forks_weighted": 1510,
+        "delta_stars": 3244,
+        "delta_subscribers_weighted": 120,
+        "delta_forks_weighted": 442,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -45,7 +45,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 14263
+      "trend_score": 3841
     },
     {
       "full_name": "stablyai/orca",
@@ -75,29 +75,29 @@
         "worktrees",
         "yc-backed"
       ],
-      "stars": 227178,
-      "forks": 14843,
-      "subscribers": 260,
-      "open_issues": 15331,
+      "stars": 228838,
+      "forks": 14988,
+      "subscribers": 263,
+      "open_issues": 15270,
       "created_at": "2026-03-17T03:28:57Z",
-      "updated_at": "2026-12-31T08:41:35Z",
-      "pushed_at": "2026-12-31T08:41:41Z",
+      "updated_at": "2027-01-01T08:57:50Z",
+      "pushed_at": "2027-01-01T08:57:37Z",
       "archived": false,
       "disabled": false,
       "fork": false,
       "license": "MIT",
       "sources": [
-        "search:pushed:>2026-12-17 stars:>200"
+        "search:pushed:>2026-12-18 stars:>200"
       ],
       "readme_summary": "<h1 align=\"center\"> <a href=\"https://orca.dev\"><img src=\"resources/build/icon.png\" alt=\"Orca\" width=\"64\" valign=\"middle\" /></a> Orca </h1> <p align=\"center\"> <a href=\"https://github.com/stablyai/orca\"><img src=\"https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C\" alt=\"GitHub stars\" /></a> <a href=\"https://github.com/stablyai/orca/releases\"><img src=\"docs/assets/readme-downloads.svg\" alt=\"Total downloads across all releases\" /></a> <img src=\"https://img.shields.io/badge/license-MIT-08C?style=flat\" alt=\"License: MIT\" /> <a href=\"https://discord.gg/fzjDKHxv8Q\"><img src=\"https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white\" alt=\"Joi…",
       "readme_length": 12000,
-      "delta_stars": 8700,
-      "delta_subscribers": 20,
-      "delta_forks": 582,
+      "delta_stars": 1660,
+      "delta_subscribers": 3,
+      "delta_forks": 145,
       "score_parts": {
-        "delta_stars": 8700,
-        "delta_subscribers_weighted": 100,
-        "delta_forks_weighted": 1164,
+        "delta_stars": 1660,
+        "delta_subscribers_weighted": 15,
+        "delta_forks_weighted": 290,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -105,49 +105,57 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 9999
+      "trend_score": 2000
     },
     {
-      "full_name": "0x0funky/agent-sprite-forge",
-      "html_url": "https://github.com/0x0funky/agent-sprite-forge",
-      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-      "homepage": "",
-      "language": "Python",
+      "full_name": "physicsdolphin/nv-uefi-unlocker",
+      "html_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "homepage": "https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html",
+      "language": "Rust",
       "topics": [
-        "agent-skills",
-        "antigravity",
-        "claude-code",
-        "codex",
-        "gemini",
-        "grok",
-        "grok-build",
-        "pixel-art",
-        "sprite-generator"
+        "ad10x",
+        "ada",
+        "ampere",
+        "ga10x",
+        "gpc",
+        "gpu-unlock",
+        "linux",
+        "nv-uefi-unlocker",
+        "nvidia-gpu",
+        "rebar",
+        "tensor",
+        "tpc",
+        "tu10x",
+        "tu11x",
+        "turing",
+        "uefi",
+        "uefi-boot",
+        "windows"
       ],
-      "stars": 15283,
-      "forks": 1227,
-      "subscribers": 54,
-      "open_issues": 33,
-      "created_at": "2026-04-23T20:52:52Z",
-      "updated_at": "2026-12-31T08:39:16Z",
-      "pushed_at": "2026-12-29T21:19:52Z",
+      "stars": 8199,
+      "forks": 575,
+      "subscribers": 38,
+      "open_issues": 76,
+      "created_at": "2026-10-26T06:22:24Z",
+      "updated_at": "2027-01-01T08:57:30Z",
+      "pushed_at": "2027-01-01T04:49:11Z",
       "archived": false,
       "disabled": false,
       "fork": false,
-      "license": "MIT",
+      "license": "GPL-2.0",
       "sources": [
-        "trending:daily",
-        "trending:weekly"
+        "trending:daily"
       ],
-      "readme_summary": "# Agent Sprite Forge Languages: [English](./README.md) | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Français](./README.fr.md) | [Tiếng Việt](./README.vi.md) <p align=\"center\"> <img src=\"./src/banner.png\" alt=\"Agent Sprite Forge banner\" width=\"900\" /> </p> <p align=\"center\"> <a href=\"https://trendshift.io/repositories/42911?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-42911\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/42911\" alt=\"0x0funky%2Fagent-sprite-forge | Trendshift\" width=\"250\" height=\"55\"/></a> </p> <p align=\"center\"> <strong>Agent s…",
+      "readme_summary": "# nv-uefi-unlocker 之 老黄刀法回退器 · [常见问题 FAQ](docs/faq.md) ## UPDATE:2026/12/31 UTC+8 GTX 1650（TU106 版 `1f0a`）解锁成满血 TU106：14→36 SM（CUDA 核心 +157%）、7→18 TPC、3/3 GPC；Tensor / RT 阵列随 SM 全部恢复，Tensor 路径从死到活（HMMA 0.79→45.41/61.43 TFLOPS；Cyberpunk DLSS/RT ×1.39–3.54）——GTX 变 RTX！（[#449](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/449)） ## UPDATE:2026/12/29 UTC+8 开核大赛，今天起正式开赛！（16/20/40全系支持，赶快抽奖吧） ## UPDATE:2026/11/12 UTC+8 不是哥们，怎么给老黄职位也回退了？？！！ ## UPDATE:2026/11/24 UTC+8 原来给老黄写0x88888888就离职了，写0x00000000就复职了 [中文](README.md) | [English](README.en.md) | [Türkçe](README.tr.md) **你的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。** ## **[“震惊！老黄刀法还能被回退？？？”](https://physicsdolphin.github.io/nv-uefi-unlocker/tool…",
       "readme_length": 12000,
-      "delta_stars": 5543,
-      "delta_subscribers": 25,
-      "delta_forks": 358,
+      "delta_stars": 1626,
+      "delta_subscribers": 3,
+      "delta_forks": 87,
       "score_parts": {
-        "delta_stars": 5543,
-        "delta_subscribers_weighted": 125,
-        "delta_forks_weighted": 716,
+        "delta_stars": 1626,
+        "delta_subscribers_weighted": 15,
+        "delta_forks_weighted": 174,
         "recent_push_bonus": 20,
         "readme_bonus": 15,
         "topic_bonus": 0,
@@ -155,7 +163,7 @@
         "stale_penalty": 0,
         "baseline_star_hint": 0
       },
-      "trend_score": 6419
+      "trend_score": 1850
     }
   ]
 }

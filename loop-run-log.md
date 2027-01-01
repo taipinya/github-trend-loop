@@ -1143,3 +1143,20 @@
 - 0x0funky/agent-sprite-forge | score=6419 | https://github.com/0x0funky/agent-sprite-forge
 - Warnings:
 - warning: none
+
+## 2027-01-01T08:57:23Z
+
+- Candidate count after merge: 303
+- Detailed repo count: 302
+- Baseline: False
+- Latest report path: reports/latest.md
+- Archived report path: reports/2027-01-01T085723Z-github-trends.md
+- Snapshot path: data/snapshots/2027-01-01T085723Z.json
+- Report verification result: passed
+- LLM provider: deepseek
+- Top 3:
+- anomalyco/blood | score=3841 | https://github.com/anomalyco/blood
+- stablyai/orca | score=2000 | https://github.com/stablyai/orca
+- physicsdolphin/nv-uefi-unlocker | score=1850 | https://github.com/physicsdolphin/nv-uefi-unlocker
+- Warnings:
+- warning: none

@@ -1,12 +1,12 @@
 # STATE
 
-- Last run: 2026-12-31T08:41:02Z
+- Last run: 2027-01-01T08:57:23Z
 - Baseline status: delta mode active
 - Latest report path: reports/latest.md
-- Latest archived report path: reports/2026-12-31T084102Z-github-trends.md
-- Latest snapshot path: data/snapshots/2026-12-31T084102Z.json
-- Candidate count after merge: 306
-- Detailed repo count: 305
+- Latest archived report path: reports/2027-01-01T085723Z-github-trends.md
+- Latest snapshot path: data/snapshots/2027-01-01T085723Z.json
+- Candidate count after merge: 303
+- Detailed repo count: 302
 - LLM provider: deepseek
 - Current limitations:
   - Trending HTML parsing may fail if GitHub changes page markup.
@@ -15,9 +15,9 @@
   - README summaries and model-written explanations should be checked manually.
   - DeepSeek failures retry once, then use a locally generated report that must pass the same verifier.
 - Latest Top 3:
-  - anomalyco/blood (https://github.com/anomalyco/blood) score=14263
-  - stablyai/orca (https://github.com/stablyai/orca) score=9999
-  - 0x0funky/agent-sprite-forge (https://github.com/0x0funky/agent-sprite-forge) score=6419
+  - anomalyco/blood (https://github.com/anomalyco/blood) score=3841
+  - stablyai/orca (https://github.com/stablyai/orca) score=2000
+  - physicsdolphin/nv-uefi-unlocker (https://github.com/physicsdolphin/nv-uefi-unlocker) score=1850
 - Warnings:
   - none
 - Next run notes:
